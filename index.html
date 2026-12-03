@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f3">
-  <meta name="description" content="64 人格测试：通过 40、100 或 200 道生活情境题探索个性偏好，获取个性化解析。">
-  <meta property="og:title" content="64 人格测试">
-  <meta property="og:description" content="探索 64 种个性画像，支持 40、100、200 题测试与本机历史记录。">
+  <meta name="description" content="64 人格測試：以 340 道逐題編寫、情境各異的題目探索個性偏好；每次依固定題庫順序完整作答。">
+  <meta property="og:title" content="64 人格測試">
+  <meta property="og:description" content="完整作答 340 道不重複的生活情境題，不抽題、不排列組合、不打亂題庫。">
   <meta property="og:type" content="website">
-  <title>64 人格测试</title>
+  <title>64 人格測試</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="reliability.css">
   <script src="runtime-compat.js" defer></script>
+  <script src="question-bank.js" defer></script>
   <script src="app.js" defer></script>
   <script src="site-enhancements.js" defer></script>
   <script src="question-options.js" defer></script>
@@ -21,36 +22,32 @@
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <main class="app-shell">
-    <header class="topbar"><a class="brand" href="#home" aria-label="64 人格测试首页"><span class="brand-mark">64</span><span class="brand-name">64 人格测试 <small>PERSONALITY</small></span></a><span class="privacy-note"><i></i>答案仅保存在本机</span></header>
+    <header class="topbar"><a class="brand" href="#home" aria-label="64 人格測試首頁"><span class="brand-mark">64</span><span class="brand-name">64 人格測試 <small>PERSONALITY</small></span></a><span class="top-note">從日常選擇認識自己</span></header>
     <section class="panel home-panel" id="home">
-      <div class="hero-copy"><span class="overline"><i></i> A LITTLE CLOSER TO YOURSELF</span><h1>了解自己的方式，<br><em>从日常选择开始。</em></h1><p>想象真实生活中的自己，在每个情境中选择更自然的反应。没有标准答案，只有更了解自己的机会。</p></div>
-      <div class="section-rule"><span>选择测试长度</span><span>题目越多，解析越完整</span></div>
-      <div class="plans" role="radiogroup" aria-label="选择测试题量">
-        <button class="plan" role="radio" aria-checked="false" data-count="40"><span class="plan-label">快速探索</span><strong>40 <small>题</small></strong><span class="plan-detail">约 5 分钟 · 约 1000 字解析</span></button>
-        <button class="plan is-selected" role="radio" aria-checked="true" data-count="100"><span class="plan-label">深入了解 <b>推荐</b></span><strong>100 <small>题</small></strong><span class="plan-detail">约 12 分钟 · 约 4000 字解析</span></button>
-        <button class="plan" role="radio" aria-checked="false" data-count="200"><span class="plan-label">完整画像</span><strong>200 <small>题</small></strong><span class="plan-detail">约 25 分钟 · 约 8000 字解析</span></button>
-      </div>
-      <button class="button primary start-button" id="startBtn" type="button">开始 100 题探索 <span>→</span></button>
-      <p class="fine-print">可随时返回修改答案 · 结果仅用于自我探索，不是临床诊断</p>
-      <details class="history"><summary>查看本机测试记录</summary><div id="historyList" class="history-list"></div></details>
+      <div class="hero-copy"><span class="overline"><i></i> A LITTLE CLOSER TO YOURSELF</span><h1>了解自己的方式，<br><em>從日常選擇開始。</em></h1><p>題庫固定收錄 340 道逐題編寫、情境各異的問題。每次依題庫原有順序完整作答，不抽題、不重排，也不以排列組合生成題目。</p></div>
+      <div class="section-rule"><span>固定完整題庫</span><span>340 道 · 四個偏好維度各 85 道</span></div>
+      <div class="plans" role="radiogroup" aria-label="固定完整題庫"><button class="plan is-selected" role="radio" aria-checked="true" data-count="340" type="button"><span class="plan-label">完整題庫</span><strong>340 <small>題</small></strong><span class="plan-detail">固定題目與順序 · 約 40 分鐘</span></button></div>
+      <button class="button primary start-button" id="startBtn" type="button">開始完整 340 題測驗 <span>→</span></button>
+      <p class="fine-print">可隨時返回修改答案 · 結果僅用於自我探索，不是臨床診斷</p>
+      <details class="history"><summary>查看本機測試記錄</summary><div id="historyList" class="history-list"></div></details>
     </section>
     <section class="panel quiz-panel hidden" id="quiz" aria-live="polite">
-      <div class="quiz-top"><button class="icon-button" id="exitBtn" type="button" aria-label="退出测试并返回首页">←</button><div class="progress-block"><div class="progress-meta"><span id="dimensionLabel">精力来源</span><span id="counter">1 / 100</span></div><div class="progress-track"><span id="progressFill"></span></div></div></div>
-      <div class="question-content"><div class="question-kicker"><span id="questionNumber">QUESTION 01</span><span>没有标准答案</span></div><h2 id="questionText"></h2><p id="contextText"></p><p class="choose-hint">请选择最符合你真实情况的一项</p><div class="choices" id="choices" role="group" aria-label="选择最符合你的选项"></div></div>
-      <div class="quiz-navigation"><button class="text-button" id="prevBtn" type="button">← 上一题</button><button class="button primary" id="nextBtn" type="button" disabled>下一题 <span>→</span></button></div>
+      <div class="quiz-top"><button class="icon-button" id="exitBtn" type="button" aria-label="退出測試並返回首頁">←</button><div class="progress-block"><div class="progress-meta"><span id="dimensionLabel"></span><span id="counter"></span></div><div class="progress-track"><span class="progress-fill" id="progressFill"></span></div></div></div>
+      <div class="question-content"><div class="question-kicker"><span id="questionNumber">QUESTION 001</span><span>沒有標準答案</span></div><h2 id="questionText"></h2><p id="contextText"></p><p class="choose-hint">每道情境題獨立作答，請選擇最符合你自然反應的一項</p><div class="choices" id="choices"></div></div>
+      <div class="quiz-navigation"><button class="text-button" id="prevBtn" type="button">← 上一題</button><button class="button primary" id="nextBtn" type="button" disabled>下一題 <span>→</span></button></div>
     </section>
     <section class="panel result-panel hidden" id="result" aria-live="polite">
       <div class="result-kicker"><span class="overline"><i></i> YOUR PERSONALITY SNAPSHOT</span><span class="result-count" id="reportBadge"></span></div>
-      <div class="result-title-row"><div><h1 id="type"></h1><h2 id="typeName"></h2></div><button class="button outline" id="shareBtn" type="button">复制结果</button></div>
+      <div class="result-title-row"><div><h1 id="type"></h1><h2 id="typeName"></h2></div><button class="button outline" id="shareBtn" type="button">複製結果</button></div>
       <p class="result-summary" id="summary"></p><figure class="type-art" id="typeArt"></figure>
-      <div class="section-rule"><span>你的偏好分布</span><span>反映本次回答中的相对倾向</span></div><div class="axes" id="axes"></div>
-      <div class="report-heading"><div><span class="overline"><i></i> A THOUGHTFUL READING</span><h2>你的个性化解析</h2></div><span class="report-length" id="charCount"></span></div>
+      <div class="section-rule"><span>你的偏好分布</span><span>反映本次回答中的相對傾向</span></div><div class="axes" id="axes"></div>
+      <div class="report-heading"><div><span class="overline"><i></i> A THOUGHTFUL READING</span><h2>你的個性化解析</h2></div><span class="report-length" id="charCount"></span></div>
       <article class="report" id="report"></article>
-      <p class="disclaimer">重要说明：本测试为自我探索与反思工具，不是临床诊断，也不能完整定义一个人。此结果取决于本次情境与回答，仅供参考。</p>
-      <div class="result-actions"><button class="button outline" id="changePlanBtn" type="button">返回首页</button><button class="button primary" id="retakeBtn" type="button">重新测试 <span>↻</span></button></div>
-      <details class="history"><summary>本机测试记录</summary><div id="resultHistory" class="history-list"></div></details>
+      <p class="disclaimer">重要說明：本測試為自我探索與反思工具，不是臨床診斷，也不能完整定義一個人。此結果取決於本次回答，僅供參考。</p>
+      <div class="result-actions"><button class="button outline" id="changePlanBtn" type="button">返回首頁</button><button class="button primary" id="retakeBtn" type="button">依原順序重新測試 <span>→</span></button></div>
+      <details class="history"><summary>本機測試記錄</summary><div id="resultHistory" class="history-list"></div></details>
     </section>
-    <footer>了解自己，不是为了被定义，而是为了拥有更多选择。</footer>
+    <footer>了解自己，不是為了被定義，而是為了擁有更多選擇。</footer>
   </main>
 </body>
 </html>

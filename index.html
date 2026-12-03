@@ -3,41 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f6f3">
-  <meta name="description" content="通过真实生活情境探索你的 MBTI 偏好。">
-  <title>知己 · MBTI 人格探索</title>
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="用真实生活情境探索你的 MBTI 偏好。">
+  <title>知己 · MBTI 性格探索</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
-  <script src="five-choice.js" defer></script>
-  <script src="ui-enhancements.js" defer></script>
 </head>
 <body>
-  <main class="shell">
-    <header class="brand"><span class="brand-mark">知</span><span>知己 <i>PERSONALITY</i></span></header>
-    <section class="card home" id="home">
-      <div class="hero"><span class="eyebrow">A LITTLE CLOSER TO YOURSELF</span><h1>认识你的偏好，<br><em>从真实情境开始。</em></h1><p>没有标准答案。选择日常中更自然、更常采用的方式，探索你的性格偏好。</p></div>
-      <div class="choice-heading"><div><h2>选择测试深度</h2><p>题量越多，解析越完整</p></div><span class="small-lock">⌁ 无需注册 · 本地保存</span></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" href="#home" aria-label="知己首页"><span class="brand-mark">知</span><span class="brand-name">知己 <small>PERSONALITY</small></span></a><span class="privacy-note"><i></i>答案仅保存在本机</span></header>
+    <section class="panel home-panel" id="home">
+      <div class="hero-copy"><span class="overline"><i></i> A LITTLE CLOSER TO YOURSELF</span><h1>了解自己的方式，<br><em>从日常选择开始。</em></h1><p>想象真实生活中的自己会怎么做。没有对错，也不必迎合期待，选最自然的那个答案。</p></div>
+      <div class="section-rule"><span>选择测试长度</span><span>题目越多，解析越完整</span></div>
       <div class="plans" role="radiogroup" aria-label="选择测试题量">
-        <button class="plan" role="radio" aria-checked="false" data-count="40"><span class="plan-top"><span class="plan-name">轻量探索</span><span class="plan-icon">✦</span></span><strong>40 <small>题</small></strong><span class="plan-desc">快速了解四个偏好维度</span><span class="plan-meta"><b>约 5 分钟</b><b>约 1,000 字解析</b></span></button>
-        <button class="plan selected" role="radio" aria-checked="true" data-count="100"><span class="plan-top"><span class="plan-name">深度画像</span><span class="popular">推荐</span></span><strong>100 <small>题</small></strong><span class="plan-desc">更充分地呈现你的选择倾向</span><span class="plan-meta"><b>约 12 分钟</b><b>约 4,000 字解析</b></span></button>
-        <button class="plan" role="radio" aria-checked="false" data-count="200"><span class="plan-top"><span class="plan-name">完整探索</span><span class="plan-icon">✧</span></span><strong>200 <small>题</small></strong><span class="plan-desc">完整答题，获得多角度报告</span><span class="plan-meta"><b>约 25 分钟</b><b>约 8,000 字解析</b></span></button>
+        <button class="plan" role="radio" aria-checked="false" data-count="40"><span class="plan-label">快速探索</span><strong>40 <small>题</small></strong><span class="plan-detail">约 5 分钟 · 四个偏好维度</span></button>
+        <button class="plan is-selected" role="radio" aria-checked="true" data-count="100"><span class="plan-label">深入了解 <b>推荐</b></span><strong>100 <small>题</small></strong><span class="plan-detail">约 12 分钟 · 个性化完整解析</span></button>
+        <button class="plan" role="radio" aria-checked="false" data-count="200"><span class="plan-label">完整画像</span><strong>200 <small>题</small></strong><span class="plan-detail">约 25 分钟 · 多角度深度解析</span></button>
       </div>
-      <div class="start-area"><button class="btn primary" id="startBtn">开始 100 题测试 <span>→</span></button><p>可随时返回修改答案 · 结果仅供自我探索参考</p></div>
+      <button class="button primary start-button" id="startBtn">开始 100 题探索 <span>→</span></button>
+      <p class="fine-print">可随时返回修改答案 · 结果仅用于自我探索，不是临床诊断</p>
       <details class="history"><summary>查看本机测试记录</summary><div id="historyList" class="history-list"></div></details>
     </section>
-    <section class="card quiz hidden" id="quiz" aria-live="polite">
-      <div class="quiz-head"><button class="back-home" id="exitBtn" aria-label="返回首页">←</button><div class="quiz-progress"><div class="progress-label"><span id="dimensionLabel">情境探索</span><strong id="counter"></strong></div><div class="progress"><span id="progressFill"></span></div></div></div>
-      <div class="question-wrap"><span class="question-number" id="questionNumber"></span><h2 id="questionText"></h2><p id="contextText"></p><div id="choices" class="choices five-choices"></div></div>
-      <div class="nav"><button class="text-btn" id="prevBtn">← 上一题</button><button class="btn primary" id="nextBtn" disabled>下一题 <span>→</span></button></div>
+    <section class="panel quiz-panel hidden" id="quiz" aria-live="polite">
+      <div class="quiz-top"><button class="icon-button" id="exitBtn" aria-label="退出测试并返回首页">←</button><div class="progress-block"><div class="progress-meta"><span id="dimensionLabel">情境探索</span><span id="counter">1 / 100</span></div><div class="progress-track"><span id="progressFill"></span></div></div></div>
+      <div class="question-content"><div class="question-kicker"><span id="questionNumber">QUESTION 01</span><span>没有标准答案</span></div><h2 id="questionText"></h2><p id="contextText"></p><p class="choose-hint">选一个最像你会做的答案</p><div class="choices" id="choices" role="group" aria-label="选择一个最符合自己的答案"></div></div>
+      <div class="quiz-navigation"><button class="text-button" id="prevBtn">← 上一题</button><button class="button primary" id="nextBtn" disabled>下一题 <span>→</span></button></div>
     </section>
-    <section class="card result hidden" id="result" aria-live="polite">
-      <div class="result-top"><span class="eyebrow">YOUR PERSONALITY SNAPSHOT</span><span class="result-badge" id="reportBadge"></span></div>
-      <div class="type-line"><div><h1 id="type"></h1><h2 id="typeName"></h2></div><button class="share-btn" id="shareBtn">复制结果</button></div>
-      <p class="result-summary" id="summary"></p><div id="axes" class="axes"></div>
-      <div class="report-heading"><div><span class="eyebrow">A THOUGHTFUL READING</span><h2>你的个性化解析</h2></div><span id="charCount" class="char-count"></span></div>
-      <article id="report" class="report"></article>
-      <p class="disclaimer">重要说明：MBTI 是用于自我探索的偏好框架，不是临床诊断，也不能完整定义一个人。此网页的扩展 64 型为娱乐与反思用途，并非官方 MBTI 类型或经验证的心理量表。结果会受情境和作答状态影响，请勿用于招聘、诊断等重要决策。</p>
-      <div class="result-actions"><button class="btn secondary" id="changePlanBtn">返回首页</button><button class="btn primary" id="retakeBtn">重新测试 ↻</button></div>
+    <section class="panel result-panel hidden" id="result" aria-live="polite">
+      <div class="result-kicker"><span class="overline"><i></i> YOUR PERSONALITY SNAPSHOT</span><span class="result-count" id="reportBadge"></span></div>
+      <div class="result-title-row"><div><h1 id="type"></h1><h2 id="typeName"></h2></div><button class="button outline" id="shareBtn">复制结果</button></div>
+      <p class="result-summary" id="summary"></p>
+      <figure class="type-art" id="typeArt"></figure>
+      <div class="section-rule"><span>你的偏好分布</span><span>反映本次回答中的相对倾向</span></div><div class="axes" id="axes"></div>
+      <div class="report-heading"><div><span class="overline"><i></i> A THOUGHTFUL READING</span><h2>你的个性化解析</h2></div><span class="report-length" id="charCount"></span></div>
+      <article class="report" id="report"></article>
+      <p class="disclaimer">重要说明：MBTI 是用于自我探索的偏好框架，不是临床诊断，也不能完整定义一个人。此结果取决于本次情境与回答，仅供反思参考，不适用于招聘、诊断等重要决策。</p>
+      <div class="result-actions"><button class="button outline" id="changePlanBtn">返回首页</button><button class="button primary" id="retakeBtn">重新测试 <span>↻</span></button></div>
       <details class="history"><summary>本机测试记录</summary><div id="resultHistory" class="history-list"></div></details>
     </section>
     <footer>了解自己，不是为了被定义，而是为了拥有更多选择。</footer>

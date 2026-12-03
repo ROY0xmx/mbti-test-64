@@ -1,837 +1,100 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light only">
-<title>MBTI 64人格 · 三阶测试</title>
-<style>
-  html { color-scheme: light only; background: #f5f5f5; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-  *::selection { background: transparent; color: inherit; }
-  body { background: #f5f5f5; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px; color-scheme: light only; }
-  .test-container { background: #ffffff; border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.05); padding: 40px 35px; max-width: 800px; width: 100%; border: 1px solid #eaeaea; }
-  h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 600; color: #0b2b4a; text-align: center; margin-bottom: 8px; letter-spacing: -0.02em; }
-  .subhead { text-align: center; color: #4a5b6b; font-size: clamp(0.85rem, 3vw, 1rem); margin-bottom: 24px; border-bottom: 1px solid #e0e0e0; padding-bottom: 18px; }
-  .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-  .version-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; flex: 1; }
-  .version-tab { background: #f9fafb; border: 1.5px solid #d6dde3; border-radius: 40px; padding: 9px 20px; font-size: clamp(0.85rem, 3vw, 1rem); font-weight: 500; color: #1e3c5a; cursor: pointer; transition: all .1s ease; }
-  .version-tab:hover { background: #fff; border-color: #1e3c5a; }
-  .version-tab.active { background: #1e3c5a; border-color: #1e3c5a; color: #fff; }
-  .version-tab .badge { display: inline-block; background: #eef1f4; color: #0b2b4a; font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 30px; margin-left: 6px; }
-  .version-tab.active .badge { background: #fff; color: #0b2b4a; }
-  .history-toggle { background: #f9fafb; border: 1.5px solid #d6dde3; border-radius: 40px; padding: 9px 20px; font-size: clamp(0.85rem, 3vw, 0.95rem); font-weight: 500; color: #1e3c5a; cursor: pointer; transition: all .1s ease; white-space: nowrap; }
-  .history-toggle:hover { background: #fff; border-color: #1e3c5a; }
-  .history-section { margin-bottom: 22px; border: 1px solid #eaeaea; background: #f9fafb; border-radius: 18px; padding: 16px 18px; }
-  .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: #0b2b4a; font-weight: 600; font-size: 1rem; }
-  .history-clear { background: none; border: none; color: #4a5b6b; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
-  .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
-  .history-item { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; transition: all 0.2s; }
-  .history-item:hover { border-color: #1e3c5a; box-shadow: 0 4px 12px rgba(30,60,90,0.08); }
-  .history-item .h-type { font-weight: 700; color: #0b2b4a; font-size: 1rem; }
-  .history-item .h-meta { font-size: 0.8rem; color: #6b7d8f; }
-  .history-empty { color: #8a9aa8; font-size: 0.9rem; padding: 4px 0; }
-  .progress-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-weight: 500; gap: 8px; flex-wrap: wrap; }
-  .question-counter { background: #f0f2f4; padding: 6px 14px; border-radius: 30px; font-size: 0.85rem; color: #0b2b4a; border: 1px solid #d6dde3; white-space: nowrap; }
-  .progress-bar-bg { flex-grow: 1; min-width: 100px; height: 8px; background: #e9ecef; border-radius: 10px; overflow: hidden; }
-  .progress-fill { height: 8px; background: #1e3c5a; width: 0%; border-radius: 10px; transition: width .15s ease; }
-  .question-text { font-size: clamp(1.05rem, 4vw, 1.4rem); font-weight: 500; color: #0b2b4a; line-height: 1.45; margin-bottom: 26px; min-height: 70px; display: flex; align-items: center; }
-  .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
-  .option-btn { background: #f9fafb; border: 1.5px solid #d6dde3; border-radius: 16px; padding: 14px 18px; font-size: clamp(0.9rem, 3.2vw, 1rem); font-weight: 500; color: #1e3c5a; text-align: left; cursor: pointer; transition: all .1s ease; display: flex; align-items: flex-start; line-height: 1.45; word-break: break-word; }
-  .option-btn:hover { background: #fff; border-color: #1e3c5a; box-shadow: 0 4px 12px rgba(0,20,40,.06); }
-  .option-btn.selected { background: #fff; border-color: #1e3c5a; border-width: 2px; box-shadow: 0 4px 14px rgba(20,50,80,.1); }
-  .option-letter { display: inline-block; width: 24px; height: 24px; background: #eef1f4; border-radius: 50%; text-align: center; line-height: 24px; font-size: 0.8rem; font-weight: 600; color: #0b2b4a; margin-right: 12px; flex-shrink: 0; margin-top: 1px; }
-  .option-btn.selected .option-letter { background: #1e3c5a; color: #fff; }
-  .nav-buttons { display: flex; justify-content: space-between; gap: 12px; }
-  .nav-btn { background: #fff; border: 1.5px solid #d6dde3; border-radius: 40px; padding: 11px 26px; font-size: clamp(0.9rem, 3vw, 1rem); font-weight: 500; color: #1e3c5a; cursor: pointer; transition: all .1s ease; flex: 1; }
-  .nav-btn:hover:not(:disabled) { background: #f0f4f8; border-color: #1e3c5a; }
-  .nav-btn:disabled { opacity: .4; cursor: not-allowed; }
-  .nav-btn.primary { background: #1e3c5a; border-color: #1e3c5a; color: #fff; }
-  .nav-btn.primary:hover:not(:disabled) { background: #0b2b4a; border-color: #0b2b4a; }
-  .result-screen { padding: 10px 0 6px; }
-  .result-header { text-align: center; margin-bottom: 8px; }
-  .result-type { font-size: clamp(2.4rem, 12vw, 4.2rem); font-weight: 700; color: #0b2b4a; letter-spacing: 2px; line-height: 1.1; margin-bottom: 10px; }
-  .result-title { font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 500; color: #1e3c5a; margin-bottom: 6px; }
-  .result-tagline { font-size: clamp(0.9rem, 3vw, 1rem); color: #4a5b6b; margin-bottom: 22px; }
-  .dims-bar { display: flex; flex-direction: column; gap: 10px; background: #f9fafb; border: 1px solid #eaeaea; border-radius: 18px; padding: 16px 18px; margin-bottom: 26px; }
-  .dim-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #1e3c5a; }
-  .dim-label { width: 46px; font-weight: 600; color: #0b2b4a; text-align: center; font-size: 0.8rem; flex-shrink: 0; }
-  .dim-track { flex-grow: 1; min-width: 60px; height: 18px; background: #e9ecef; border-radius: 20px; overflow: hidden; display: flex; }
-  .dim-fill-left { height: 100%; background: #1e3c5a; }
-  .dim-fill-right { height: 100%; background: #b0c4d4; }
-  .dim-pct { width: 40px; text-align: right; font-weight: 500; color: #1e3c5a; font-size: 0.8rem; flex-shrink: 0; }
-  .result-desc { font-size: clamp(0.9rem, 3.2vw, 1rem); color: #3f5567; line-height: 1.85; margin-bottom: 26px; border-top: 1px solid #e0e0e0; padding-top: 22px; }
-  .result-desc p { margin-bottom: 16px; text-indent: 2em; text-align: justify; }
-  .result-desc h3 { font-size: 1.15rem; color: #0b2b4a; margin: 28px 0 14px; font-weight: 600; border-left: 4px solid #1e3c5a; padding-left: 10px; text-indent: 0; }
-  .result-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
-  .restart-btn { background: #fff; border: 1.5px solid #1e3c5a; border-radius: 40px; padding: 13px 36px; font-size: clamp(0.95rem, 3vw, 1.05rem); font-weight: 500; color: #1e3c5a; cursor: pointer; transition: all .1s ease; }
-  .restart-btn:hover { background: #1e3c5a; color: #fff; }
-  .hidden { display: none; }
-  @media (max-width: 560px) {
-    body { padding: 0; }
-    .test-container { border-radius: 0; border: none; box-shadow: none; padding: 20px 16px 30px; min-height: 100vh; }
-    .top-bar { flex-direction: row; align-items: center; }
-    .version-tabs { justify-content: flex-start; gap: 8px; }
-    .version-tab { padding: 7px 14px; }
-    .history-toggle { padding: 7px 14px; align-self: center; }
-    .question-text { min-height: 60px; }
-    .option-btn { padding: 12px 14px; }
-    .option-letter { width: 22px; height: 22px; line-height: 22px; font-size: 0.75rem; margin-right: 10px; }
-    .nav-btn { padding: 11px 16px; }
-    .dims-bar { padding: 14px 14px; }
-    .result-desc { padding-top: 18px; }
-  }
-  @media (max-width: 380px) {
-    .version-tab .badge { display: none; }
-    .dim-label { width: 38px; font-size: 0.75rem; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="通过真实生活情境探索你的 MBTI 偏好。">
+  <title>知己 · MBTI 情境测试</title>
+  <style>
+    :root{--ink:#20243a;--muted:#747991;--purple:#6857d9;--purple-dark:#5141bf;--lav:#f0edff;--line:#e8e9f1;--paper:#fff;--bg:#f6f7fb;--green:#258b70;--shadow:0 24px 70px rgba(38,35,78,.10)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 5%,#eeebff 0,transparent 34%),radial-gradient(ellipse at 95% 85%,#e8f4f2 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:36px 18px}
+    button{font:inherit}.shell{max-width:760px;margin:0 auto}.brand{display:flex;align-items:center;gap:11px;margin:0 auto 22px;width:max-content;color:#4f4b77;font-weight:700;letter-spacing:.08em}.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#8274f2,#5544c3);color:#fff;display:grid;place-items:center;box-shadow:0 7px 18px #6857d944;font-size:17px}
+    .card{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--shadow);padding:clamp(24px,6vw,52px);overflow:hidden}.eyebrow{font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);font-weight:750}.intro{text-align:center;padding:18px 0 8px}.intro h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.055em;margin:15px 0 12px}.intro p{max-width:530px;margin:0 auto;color:var(--muted);line-height:1.8}.pill{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 14px;background:#f7f6ff;border:1px solid #e8e4ff;border-radius:99px;color:#6257a7;font-size:.86rem}.dot{width:7px;height:7px;border-radius:50%;background:#48aa8a}.btn{border:0;border-radius:14px;padding:14px 22px;background:var(--purple);color:white;font-weight:700;cursor:pointer;transition:.18s;box-shadow:0 8px 18px #6857d92b}.btn:hover{background:var(--purple-dark);transform:translateY(-1px)}.btn:focus-visible,.choice:focus-visible,.text-btn:focus-visible{outline:3px solid #a69cff;outline-offset:3px}.start-row{margin-top:30px;text-align:center}.hint{font-size:.82rem;color:#9296a9;margin-top:14px}
+    .topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;margin-bottom:12px}.counter{font-weight:700;color:#5d5a78}.progress{height:7px;border-radius:8px;background:#eeeff5;overflow:hidden;margin-bottom:34px}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8475f1,#5d4bd0);border-radius:8px;transition:width .3s ease}.q-kicker{color:var(--purple);font-weight:700;font-size:.85rem;margin-bottom:12px}.question{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.55;letter-spacing:-.025em;margin:0 0 10px}.context{color:var(--muted);line-height:1.7;margin:0 0 25px}.choices{display:grid;gap:12px}.choice{width:100%;border:1px solid var(--line);border-radius:16px;background:#fff;padding:17px 18px;text-align:left;display:flex;gap:14px;align-items:flex-start;color:var(--ink);cursor:pointer;transition:.18s;line-height:1.65}.choice:hover{border-color:#b9b0ff;background:#fbfaff;transform:translateY(-1px)}.choice.selected{border-color:var(--purple);background:#f8f6ff;box-shadow:0 0 0 2px #6857d916}.choice .letter{flex:0 0 29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#f1f1f7;color:#73768b;font-size:.82rem;font-weight:800}.choice.selected .letter{background:var(--purple);color:#fff}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:27px}.text-btn{background:transparent;border:0;color:#777b91;padding:12px 4px;cursor:pointer}.text-btn:disabled{opacity:.35;cursor:not-allowed}.nav .btn{min-width:120px}.hidden{display:none!important}
+    .result{text-align:center}.result-icon{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:var(--lav);color:var(--purple);font-size:28px;margin:0 auto 18px}.result h1{font-size:clamp(2.4rem,10vw,4.2rem);letter-spacing:.08em;margin:0;color:#5141bf}.result-name{font-size:1.28rem;font-weight:700;margin:5px 0 8px}.result-note{color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 25px}.axes{display:grid;gap:16px;text-align:left;background:#fafaff;border:1px solid #eeedf7;border-radius:18px;padding:20px;margin:24px 0}.axis-head{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:8px;color:#656981}.axis-head strong{color:var(--ink)}.axis-track{height:8px;background:#e8e8f1;border-radius:9px;overflow:hidden}.axis-fill{height:100%;background:linear-gradient(90deg,#9589f4,#5c4bcf);border-radius:9px;transition:width .5s}.report{text-align:left;line-height:1.85;color:#555a70}.report h2{font-size:1.13rem;color:var(--ink);margin:24px 0 7px}.report p{margin:0}.disclaimer{font-size:.82rem;color:#898da0;border-top:1px solid var(--line);padding-top:16px;margin-top:22px;text-align:left;line-height:1.7}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}.secondary{background:#fff;color:var(--purple);border:1px solid #ded9ff;box-shadow:none}.secondary:hover{background:#f8f6ff}.history{margin-top:18px;border-top:1px solid var(--line);padding-top:20px;text-align:left}.history summary{cursor:pointer;color:#777b91;font-size:.9rem}.history-list{padding-top:12px;display:grid;gap:8px}.history-item{padding:10px 12px;background:#fafaff;border-radius:10px;display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:#656981}.history-item strong{color:#5141bf}.footer{text-align:center;color:#a0a3b2;font-size:.78rem;margin:18px 0 0}
+    @media(max-width:540px){body{padding:18px 12px}.card{border-radius:22px;padding:25px 20px}.progress{margin-bottom:26px}.choice{padding:14px}.nav .btn{min-width:105px;padding:13px 15px}.axes{padding:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-<div class="test-container">
-  <h1>MBTI 64人格 · 三阶测试</h1>
-  <div class="subhead">16型人格亚型 · 40 / 100 / 200 题动态深度解析</div>
-
-  <div class="top-bar">
-    <div class="version-tabs">
-      <button class="version-tab active" data-version="40">极简版 <span class="badge">40题</span></button>
-      <button class="version-tab" data-version="100">普通版 <span class="badge">100题</span></button>
-      <button class="version-tab" data-version="200">深度思考版 <span class="badge">200题</span></button>
-    </div>
-    <button class="history-toggle" id="mainHistoryToggle">历史记录</button>
-  </div>
-
-  <div class="history-section hidden" id="mainHistorySection">
-    <div class="history-header">
-      <span>测试历史（点击可查看解析）</span>
-      <button class="history-clear" id="mainHistoryClear">清空</button>
-    </div>
-    <div class="history-list" id="mainHistoryList"></div>
-  </div>
-
-  <div id="quizArea">
-    <div class="progress-area">
-      <span class="question-counter" id="counter">1 / 40</span>
-      <div class="progress-bar-bg"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
-    </div>
-    <div class="question-text" id="questionText">正在加载...</div>
-    <div class="options" id="optionsContainer"></div>
-    <div class="nav-buttons">
-      <button class="nav-btn" id="prevBtn" disabled>上一题</button>
-      <button class="nav-btn primary" id="nextBtn">下一题</button>
-    </div>
-  </div>
-
-  <div id="resultArea" class="result-screen hidden">
-    <div class="result-header">
-      <div class="result-type" id="resultType">—</div>
-      <div class="result-title" id="resultTitle">—</div>
-      <div class="result-tagline" id="resultTagline"></div>
-    </div>
-    <div class="dims-bar" id="dimsBar"></div>
-    <div class="result-desc" id="resultDesc"></div>
-    <div class="result-actions">
-      <button class="restart-btn" id="restartBtn">重新测试</button>
-    </div>
-  </div>
-</div>
-
+  <main class="shell">
+    <div class="brand"><span class="brand-mark">知</span><span>知己 · PERSONALITY</span></div>
+    <section class="card" id="intro" aria-labelledby="introTitle">
+      <div class="intro"><span class="eyebrow">A little closer to yourself</span><h1 id="introTitle">认识你的偏好，<br>从真实情境开始。</h1><p>这不是贴标签的标准答案。请想一想日常里你更自然、更常采用的方式，选择最像自己的那一项。</p><span class="pill"><i class="dot"></i>32 道情境题 · 约 5 分钟</span><div class="start-row"><button class="btn" id="startBtn">开始探索 <span aria-hidden="true">→</span></button><div class="hint">答案仅保存在当前浏览器，可随时返回修改</div></div></div>
+    </section>
+    <section class="card hidden" id="quiz" aria-live="polite">
+      <div class="topline"><span class="eyebrow">情境探索</span><span class="counter" id="counter"></span></div><div class="progress" role="progressbar" aria-label="答题进度"><span id="progressFill"></span></div>
+      <div class="q-kicker" id="dimensionLabel"></div><h1 class="question" id="questionText"></h1><p class="context" id="contextText"></p><div class="choices" id="choices"></div>
+      <div class="nav"><button class="text-btn" id="prevBtn">← 上一题</button><button class="btn" id="nextBtn" disabled>下一题 →</button></div>
+    </section>
+    <section class="card hidden" id="result" aria-live="polite">
+      <div class="result"><div class="result-icon">✦</div><span class="eyebrow">你的偏好画像</span><h1 id="type"></h1><div class="result-name" id="typeName"></div><p class="result-note" id="summary"></p></div>
+      <div class="axes" id="axes"></div><div class="report" id="report"></div>
+      <p class="disclaimer">说明：这是用于自我探索的非临床问卷，并非经验证的心理诊断工具。人格会随情境和经历变化，结果仅代表你本次的回答倾向；请把它当作反思起点，而非定论。</p>
+      <div class="result-actions"><button class="btn" id="restartBtn">再测一次</button><button class="btn secondary" id="shareBtn">复制结果</button></div>
+      <details class="history"><summary>本机测试记录</summary><div class="history-list" id="historyList"></div></details>
+    </section>
+    <p class="footer">了解自己，不是为了被定义，而是为了拥有更多选择。</p>
+  </main>
 <script>
-(function(){
-  // ============================================================
-  // 40题（极简版）独立题库
-  // ============================================================
-  const SIMPLE_BASE = [
-    { text: "在热闹的聚会上，你通常会：", options: [{ label: "主动和很多人打招呼，越热闹越有精神", value: "E" }, { label: "找一两个聊得来的人深入交流", value: "I" }, { label: "先观察现场，再决定要不要加入", value: "I" }, { label: "成为话题中心，带动整场气氛", value: "E" }] },
-    { text: "接手一个完全陌生的项目，你的第一步是：", options: [{ label: "先动手做，边做边找感觉", value: "S" }, { label: "先想清楚整体框架和可能的路径", value: "N" }, { label: "翻出以往类似案例照着走", value: "S" }, { label: "先 brainstorm 一堆创意方向", value: "N" }] },
-    { text: "在做重要决定时，你更信任：", options: [{ label: "数据、事实和逻辑推演", value: "T" }, { label: "自己的感受和它对他人的影响", value: "F" }, { label: "公平的规则和效率优先", value: "T" }, { label: "人情关系和整体和谐", value: "F" }] },
-    { text: "你的日常生活节奏更像：", options: [{ label: "有清晰的日程表，按部就班", value: "J" }, { label: "随性而行，看当天心情", value: "P" }, { label: "有大框架，细节灵活调整", value: "J" }, { label: "走到哪算哪，享受意外", value: "P" }] },
-    { text: "当你需要给自己“充电”时，你会选择：", options: [{ label: "约朋友出门，热闹一场", value: "E" }, { label: "一个人待着，安静看书或听歌", value: "I" }, { label: "参加集体活动，感受人群氛围", value: "E" }, { label: "独自散步、发呆或写点东西", value: "I" }] },
-    { text: "你更容易被什么吸引注意力？", options: [{ label: "具体的细节、事实和现实状况", value: "S" }, { label: "背后的模式、隐喻和未来可能", value: "N" }, { label: "眼前亟待解决的实际问题", value: "S" }, { label: "事物深层含义和长远走向", value: "N" }] },
-    { text: "当冲突发生时，你的第一反应是：", options: [{ label: "直接指出问题，就事论事", value: "T" }, { label: "先考虑对方情绪，尽量温和", value: "F" }, { label: "用事实和逻辑把道理讲清楚", value: "T" }, { label: "先安抚情绪，再慢慢沟通", value: "F" }] },
-    { text: "你的书桌或工作区更接近：", options: [{ label: "物品分类清楚，井井有条", value: "J" }, { label: "看起来有点乱，但自己找得到", value: "P" }, { label: "文件按项目或主题归档", value: "J" }, { label: "东西随手放，用时再翻", value: "P" }] },
-    { text: "你更享受哪一种对话？", options: [{ label: "聊现实生活、具体经验和操作", value: "S" }, { label: "聊抽象概念、未来设想和意义", value: "N" }, { label: "讨论实际步骤和落地方法", value: "S" }, { label: "聊理想、哲学和可能性", value: "N" }] },
-    { text: "下面哪句话你更认同？", options: [{ label: "情感是决策中不可忽视的因素", value: "F" }, { label: "公平的规则比个人感受更重要", value: "T" }, { label: "理解他人感受是首要的", value: "F" }, { label: "逻辑一致才是解决问题的关键", value: "T" }] },
-    { text: "出门旅行前，你通常会：", options: [{ label: "做详细攻略，把行程排好", value: "J" }, { label: "订好交通住宿，其他随缘", value: "P" }, { label: "列出必去景点和时间表", value: "J" }, { label: "到了再说，享受即兴探索", value: "P" }] },
-    { text: "你觉得自己更偏向：", options: [{ label: "在人群中获得能量", value: "E" }, { label: "在独处中恢复精力", value: "I" }, { label: "喜欢热闹，但也需要独处", value: "E" }, { label: "社交后需要长时间安静", value: "I" }] },
-    { text: "你更容易记住：", options: [{ label: "具体的数字、事实和细节", value: "S" }, { label: "整体印象和当时的感觉", value: "N" }, { label: "事件的经过和关键细节", value: "S" }, { label: "事情带来的启发和意义", value: "N" }] },
-    { text: "朋友向你倾诉烦恼时，你更倾向于：", options: [{ label: "帮他分析问题，给出方案", value: "T" }, { label: "先共情，让他感到被理解", value: "F" }, { label: "指出问题所在，理性建议", value: "T" }, { label: "耐心倾听，给予情感支持", value: "F" }] },
-    { text: "你更喜欢哪种工作环境？", options: [{ label: "流程清晰、截止日期明确", value: "J" }, { label: "弹性自由、可自行安排", value: "P" }, { label: "结构清楚、职责分明", value: "J" }, { label: "灵活多变、鼓励即兴", value: "P" }] },
-    { text: "在社交场合，你通常：", options: [{ label: "主动和陌生人打开话匣", value: "E" }, { label: "等别人来和你搭话", value: "I" }, { label: "很快融入群体，谈笑风生", value: "E" }, { label: "只和少数人深入交流", value: "I" }] },
-    { text: "你更倾向于相信：", options: [{ label: "眼见为实，经验最可靠", value: "S" }, { label: "直觉和灵感带来的启发", value: "N" }, { label: "经过验证的事实和数据", value: "S" }, { label: "内心的预感与洞见", value: "N" }] },
-    { text: "你更看重一个人的：", options: [{ label: "能力和逻辑清晰度", value: "T" }, { label: "善良和情感细腻度", value: "F" }, { label: "公正和原则性", value: "T" }, { label: "同理心和包容度", value: "F" }] },
-    { text: "对于还没完成的任务，你会：", options: [{ label: "感到不安，想尽快做完", value: "J" }, { label: "觉得可以灵活处理，不急", value: "P" }, { label: "制定计划逐步推进", value: "J" }, { label: "先放一放，等状态好了再做", value: "P" }] },
-    { text: "你更常是：", options: [{ label: "先行动，再思考", value: "E" }, { label: "先思考，再行动", value: "I" }, { label: "边做边说，享受互动", value: "E" }, { label: "想清楚再表达", value: "I" }] },
-    { text: "你更容易被什么说服？", options: [{ label: "数据和案例", value: "S" }, { label: "理念和愿景", value: "N" }, { label: "真实发生的事例", value: "S" }, { label: "富有想象力的蓝图", value: "N" }] },
-    { text: "你更愿意成为：", options: [{ label: "公正的裁判", value: "T" }, { label: "温暖的倾听者", value: "F" }, { label: "客观的分析者", value: "T" }, { label: "贴心的支持者", value: "F" }] },
-    { text: "你更喜欢做：", options: [{ label: "已经知道怎么做的事", value: "J" }, { label: "需要即兴发挥的事", value: "P" }, { label: "有明确步骤的任务", value: "J" }, { label: "充满变数的挑战", value: "P" }] },
-    { text: "独处的时候，你感到：", options: [{ label: "有时无聊，想找人说话", value: "E" }, { label: "非常自在，享受安静", value: "I" }, { label: "过一会儿就想联系朋友", value: "E" }, { label: "这是宝贵的休息时间", value: "I" }] },
-    { text: "你更关注：", options: [{ label: "当下正在发生的事", value: "S" }, { label: "未来可能发生的事", value: "N" }, { label: "眼前的实际问题", value: "S" }, { label: "长远的发展趋势", value: "N" }] },
-    { text: "当团队出现分歧，你更倾向于：", options: [{ label: "提出一个最理性的方案", value: "T" }, { label: "协调各方情绪，达成共识", value: "F" }, { label: "分析利弊，选出最优解", value: "T" }, { label: "照顾每个人的感受", value: "F" }] },
-    { text: "你更习惯：", options: [{ label: "提前做好计划", value: "J" }, { label: "随机应变", value: "P" }, { label: "列出待办事项清单", value: "J" }, { label: "根据当天状态调整", value: "P" }] },
-    { text: "你更愿意：", options: [{ label: "在热闹中寻找乐趣", value: "E" }, { label: "在安静中寻找深度", value: "I" }, { label: "参加聚会拓展人脉", value: "E" }, { label: "一个人读书或思考", value: "I" }] },
-    { text: "你更相信：", options: [{ label: "实践出真知", value: "S" }, { label: "想象力驱动世界", value: "N" }, { label: "亲身经历最可靠", value: "S" }, { label: "灵感比经验更重要", value: "N" }] },
-    { text: "你认为更重要的是：", options: [{ label: "公平", value: "T" }, { label: "仁慈", value: "F" }, { label: "规则面前人人平等", value: "T" }, { label: "体谅每个人的难处", value: "F" }] },
-    { text: "你更享受：", options: [{ label: "完成一个长期计划", value: "J" }, { label: "探索多个新的可能", value: "P" }, { label: "按部就班推进目标", value: "J" }, { label: "同时尝试不同方向", value: "P" }] },
-    { text: "你更容易：", options: [{ label: "在人群中感到兴奋", value: "E" }, { label: "在独处中恢复精力", value: "I" }, { label: "通过交流理清思路", value: "E" }, { label: "通过沉思获得答案", value: "I" }] },
-    { text: "你更依赖：", options: [{ label: "经验和事实", value: "S" }, { label: "灵感和直觉", value: "N" }, { label: "过去成功的做法", value: "S" }, { label: "内心的指引", value: "N" }] },
-    { text: "你更看重：", options: [{ label: "逻辑的严密性", value: "T" }, { label: "情感的真诚性", value: "F" }, { label: "论证是否合理", value: "T" }, { label: "是否发自内心", value: "F" }] },
-    { text: "你更倾向于：", options: [{ label: "按计划行事", value: "J" }, { label: "保持开放选项", value: "P" }, { label: "提前确定目标", value: "J" }, { label: "走一步看一步", value: "P" }] },
-    { text: "你更喜欢：", options: [{ label: "成为焦点", value: "E" }, { label: "做幕后的支持者", value: "I" }, { label: "在台前表达观点", value: "E" }, { label: "在背后默默付出", value: "I" }] },
-    { text: "你更容易注意到：", options: [{ label: "事物的实际用途", value: "S" }, { label: "事物背后的意义", value: "N" }, { label: "具体的使用方法", value: "S" }, { label: "象征和隐喻", value: "N" }] },
-    { text: "你更愿意：", options: [{ label: "用逻辑说服别人", value: "T" }, { label: "用情感打动别人", value: "F" }, { label: "摆事实讲道理", value: "T" }, { label: "讲故事引发共鸣", value: "F" }] },
-    { text: "你更享受：", options: [{ label: "按部就班的稳定", value: "J" }, { label: "灵活多变的自由", value: "P" }, { label: "清晰的规则和节奏", value: "J" }, { label: "随性的节奏和空间", value: "P" }] },
-    { text: "你更认同：", options: [{ label: "行动胜于言语", value: "E" }, { label: "思考胜于行动", value: "I" }, { label: "多交流才能碰撞火花", value: "E" }, { label: "安静思考才能深入", value: "I" }] }
+(() => {
+  // 每题只测一个偏好维度，选项为情境行为而非“好坏”评价；题目不重复。
+  const questions = [
+    {d:'EI',q:'忙完一周后，你有一个完全自由的晚上。哪种安排更可能让你恢复精神？',c:'想象你不需要考虑他人的期待。',a:'约朋友见面，聊聊近况或一起做点事。',b:'留给自己，安静做喜欢的事、慢慢充电。'},
+    {d:'SN',q:'朋友请你帮忙规划一次周末短途旅行，你通常先做什么？',c:'从刚开始构思行程的那一刻想起。',a:'先查交通、营业时间和实际可行的路线。',b:'先想这趟旅行能带来什么特别体验或意外发现。'},
+    {d:'TF',q:'团队有两个都可行的方案，但其中一个会让少数成员比较辛苦。你会先考虑什么？',c:'假设两种方案都能达成目标。',a:'比较效率、规则和整体结果，再决定取舍。',b:'了解每个人受到的影响，寻找更照顾人的做法。'},
+    {d:'JP',q:'周末约好和朋友见面，对方临时说想改地点。你更自然的反应是？',c:'事情不紧急，也没有额外损失。',a:'希望先确定新地点和时间，方便安排后续。',b:'觉得可以边走边看，换个地方也许更有趣。'},
+    {d:'EI',q:'参加一个大多数人都不认识的聚会时，你通常会？',c:'没有特别熟悉的人带着你。',a:'主动和几个人打招呼，靠交流慢慢融入。',b:'先观察环境，找到感兴趣的话题或熟悉的人再聊。'},
+    {d:'SN',q:'学习一款新的软件时，哪种方式更适合你？',c:'假设两种方式花费的时间差不多。',a:'跟着清楚的步骤做一遍，先掌握常用功能。',b:'先理解它的整体逻辑，再探索不同功能之间的联系。'},
+    {d:'TF',q:'朋友做了一个你认为不太明智的决定，并来问你的看法。你会先？',c:'你希望给出真诚而有帮助的回应。',a:'指出关键风险和推理问题，帮助对方看清后果。',b:'确认对方的感受和在意之处，再一起讨论选择。'},
+    {d:'JP',q:'开始一个有两周期限的个人项目时，你会更倾向于？',c:'项目目标清楚，但具体过程由你决定。',a:'先拆解任务、设定几个阶段目标并安排时间。',b:'先动手做起来，过程中根据发现调整方向。'},
+    {d:'EI',q:'遇到一个让你兴奋的新想法，你更可能怎么处理？',c:'想法还不成熟也没关系。',a:'找人聊一聊，在交流中逐步整理和扩展。',b:'先自己琢磨一阵，形成初步想法后再分享。'},
+    {d:'SN',q:'朋友讲述一段最近的经历时，你更容易注意到？',c:'两方面都可能吸引你，选更自然的一种。',a:'具体发生了什么、哪些细节值得记住。',b:'这件事背后的意义，以及它可能预示什么。'},
+    {d:'TF',q:'小组讨论陷入僵局，大家都觉得自己的方案更好。你通常会？',c:'你希望事情继续推进，同时尊重参与者。',a:'把争议拆成标准和证据，找出更合理的方案。',b:'先让每个人的顾虑被听见，再寻找都能接受的方向。'},
+    {d:'JP',q:'出门旅行时，你更喜欢哪种节奏？',c:'假设目的地和同行伙伴都一样。',a:'提前安排主要行程，留出一些弹性时间。',b:'只确定必要事项，其余看当天兴趣和状态。'},
+    {d:'EI',q:'连续几天都在和人密集协作之后，你通常会？',c:'想想恢复状态时最需要什么。',a:'再约人聊聊或做些有互动感的活动。',b:'减少社交安排，独自安静一段时间。'},
+    {d:'SN',q:'接手一个你不熟悉的问题时，你的第一步更可能是？',c:'比如要解决一个之前没遇到过的工作难题。',a:'找类似案例和可靠资料，弄清具体条件。',b:'先想可能的模式和新路径，再验证哪些可行。'},
+    {d:'TF',q:'评价一项工作成果时，哪种反馈标准对你更重要？',c:'这项成果已经基本达到要求。',a:'标准是否一致、结果是否准确有效。',b:'合作过程是否让人感到被尊重和支持。'},
+    {d:'JP',q:'日常待办事项堆在一起时，你更自然的做法是？',c:'没有明确的外部要求你必须怎样做。',a:'列出优先级，逐项完成并划掉。',b:'先从当下最有动力或最紧急的事情开始。'},
+    {d:'EI',q:'在会议上想到一个还不完整的点子，你通常会？',c:'讨论气氛友好，提出不同意见没有压力。',a:'先说出来，听听大家的反应再完善。',b:'先在心里理清楚，等组织好表达后再发言。'},
+    {d:'SN',q:'回忆一次印象深刻的活动，你更容易想起？',c:'想想记忆最先浮现的内容。',a:'当时的场景、对话和具体发生的事情。',b:'整体氛围、个人感受以及它对你的意义。'},
+    {d:'TF',q:'制定一项会影响整个团队的新规则时，你认为首先要？',c:'规则需要长期执行且会影响不同的人。',a:'确保规则清楚、一致，能有效解决问题。',b:'听取受影响者的需要，减少不必要的压力。'},
+    {d:'JP',q:'一个任务的截止日期还很远，你通常？',c:'任务重要，但中途没有检查节点。',a:'尽早做出计划，按阶段推进以保持安心。',b:'先处理眼前更紧迫的事，灵活把握进度。'},
+    {d:'EI',q:'想要庆祝一件值得开心的事时，你更偏好？',c:'这件事对你很重要，时间安排也允许。',a:'找一群朋友分享喜悦，热闹庆祝。',b:'和少数亲近的人相处，或自己好好享受。'},
+    {d:'SN',q:'购买一件需要长期使用的物品时，你更关注？',c:'假设预算和基本需求都已满足。',a:'耐用程度、实际功能和已有用户的具体体验。',b:'设计理念、未来用途以及它是否带来新的可能。'},
+    {d:'TF',q:'同事犯了一个影响项目的小错误，你会更倾向于？',c:'错误可以补救，但需要避免再次发生。',a:'直接说清楚影响和改进办法，保证标准一致。',b:'先私下了解情况，选择对方容易接受的方式沟通。'},
+    {d:'JP',q:'临近下班时收到一个新的临时任务，你会？',c:'任务没有紧急到必须立即完成。',a:'先评估影响，再调整现有安排和时间表。',b:'先着手处理，看看进展后再决定接下来怎么排。'},
+    {d:'EI',q:'遇到一个让你困扰的问题时，你通常更先？',c:'问题没有必须立刻解决。',a:'找信任的人说说，通过讨论厘清思路。',b:'自己安静想一想，确认真实在意的是什么。'},
+    {d:'SN',q:'读一本非虚构类的书时，你更容易被什么吸引？',c:'选择你最愿意花时间继续读的内容。',a:'具体案例、实用方法和可以验证的事实。',b:'新观点、隐藏联系和对未来的启发。'},
+    {d:'TF',q:'两位朋友发生争执，都希望你评理。你会先做什么？',c:'你想帮助他们解决问题，而不是简单选边。',a:'梳理事情经过和各自的责任，判断哪里更合理。',b:'分别了解双方的感受和需求，帮助他们重新沟通。'},
+    {d:'JP',q:'某个周末突然空出半天时间，你更喜欢？',c:'没有必须完成的安排。',a:'安排一件期待已久的事，让时间过得充实。',b:'不预先设定计划，当天看心情决定做什么。'},
+    {d:'EI',q:'在一个熟悉的小组里合作时，你更常通过什么贡献？',c:'小组成员相互尊重，任务也适合协作。',a:'主动协调讨论、推动大家交换信息。',b:'独立思考后带来准备好的观点或成果。'},
+    {d:'SN',q:'朋友向你介绍一个新概念时，你会更希望他？',c:'你对这个概念还不熟悉。',a:'给出清晰定义和具体例子，说明怎么应用。',b:'先讲它和其他想法的联系，以及可能带来的变化。'},
+    {d:'TF',q:'做一个影响个人生活的重要选择时，你更依赖？',c:'两个选项都现实可行，也没有明显对错。',a:'比较利弊、长期结果和是否符合客观标准。',b:'辨认自己的价值和感受，以及选择对重要之人的影响。'},
+    {d:'JP',q:'完成一项大任务后，你更喜欢？',c:'任务结束后不需要立刻接下一个项目。',a:'复盘结果、收好材料，再安心开始下一件事。',b:'先享受完成的感觉，之后再决定下一步。'}
   ];
-
-  // ============================================================
-  // 100题（普通版）独立题库
-  // ============================================================
-  const NORMAL_BASE = [
-    { text: "周末朋友临时约你出门，你的第一反应是：", options: [{ label: "欣然答应，正好想出去走走", value: "E" }, { label: "有点犹豫，更想按原计划休息", value: "I" }, { label: "看心情，可能去也可能不去", value: "P" }, { label: "先问清楚有哪些人再决定", value: "I" }] },
-    { text: "学习一项新技能时，你更喜欢：", options: [{ label: "直接上手操作，从错误中学习", value: "S" }, { label: "先看教程，理解整体逻辑再动手", value: "N" }, { label: "找一个已经会的人带你入门", value: "E" }, { label: "自己摸索，不按常规出牌", value: "N" }] },
-    { text: "在一场头脑风暴中，你更常是：", options: [{ label: "不断抛出天马行空点子的人", value: "N" }, { label: "判断哪个点子真正可行的人", value: "T" }, { label: "照顾到每个人是否被听见的人", value: "F" }, { label: "推动讨论按时收尾的人", value: "J" }] },
-    { text: "如果给你一整天空闲，你更愿意：", options: [{ label: "约上朋友出去玩个痛快", value: "E" }, { label: "窝在家里看书、追剧或打游戏", value: "I" }, { label: "参加一个兴趣活动认识新朋友", value: "E" }, { label: "把家里收拾得干干净净", value: "J" }] },
-    { text: "面对一份枯燥但稳定的工作，你更可能：", options: [{ label: "接受它，稳定压倒一切", value: "S" }, { label: "琢磨怎么把它做得更高效", value: "T" }, { label: "担心自己迟早会失去热情", value: "F" }, { label: "想办法寻找转型的机会", value: "N" }] },
-    { text: "你更倾向于相信哪种说法？", options: [{ label: "过去的经验能指导未来", value: "S" }, { label: "未来永远有超出想象的可能", value: "N" }, { label: "逻辑推理比直觉更可靠", value: "T" }, { label: "直觉往往能捕捉到真相", value: "F" }] },
-    { text: "当和好朋友意见不合时，你倾向于：", options: [{ label: "坚持己见，把道理讲清楚", value: "T" }, { label: "先退一步，避免伤和气", value: "F" }, { label: "先冷静一下，再找机会沟通", value: "I" }, { label: "当场直接说出来，一次解决", value: "E" }] },
-    { text: "你的房间更可能是：", options: [{ label: "东西分类摆放，一目了然", value: "J" }, { label: "看起来乱但自己心里有数", value: "P" }, { label: "按颜色或主题布置", value: "F" }, { label: "实用为主，能住就行", value: "S" }] },
-    { text: "看一部电影时，你更容易被什么打动？", options: [{ label: "缜密的剧情结构和逻辑", value: "T" }, { label: "人物的情感和命运", value: "F" }, { label: "画面和音效带来的感官冲击", value: "S" }, { label: "影片背后的隐喻和主题", value: "N" }] },
-    { text: "你更倾向于用哪种方式解决问题？", options: [{ label: "列出步骤，逐一执行", value: "J" }, { label: "先试试看，边做边调整", value: "P" }, { label: "找有经验的人请教", value: "S" }, { label: "自己查资料，弄懂原理", value: "N" }] },
-    { text: "在陌生的社交场合，你通常会：", options: [{ label: "主动找人聊天，很快熟络", value: "E" }, { label: "先观察，等别人来找你", value: "I" }, { label: "锁定一个聊得来的人深聊", value: "I" }, { label: "跟着朋友，让他带你认识人", value: "E" }] },
-    { text: "你更看重一份工作的：", options: [{ label: "稳定的收入和保障", value: "S" }, { label: "成长空间和挑战性", value: "N" }, { label: "团队氛围和人际关系", value: "F" }, { label: "规则清晰、职责明确", value: "J" }] },
-    { text: "当你感到压力很大时，你会：", options: [{ label: "找人倾诉，寻求安慰", value: "F" }, { label: "一个人静一静，消化情绪", value: "I" }, { label: "用行动解决问题，不去多想", value: "T" }, { label: "制定计划，把压力分解", value: "J" }] },
-    { text: "你更容易记住一个人的：", options: [{ label: "长相和穿着细节", value: "S" }, { label: "说话时的气质和感觉", value: "N" }, { label: "说过的话和观点", value: "T" }, { label: "对你的态度和情绪", value: "F" }] },
-    { text: "对于突如其来的变化，你通常：", options: [{ label: "觉得有趣，愿意尝试", value: "P" }, { label: "有点不安，想尽快恢复秩序", value: "J" }, { label: "先分析利弊再决定", value: "T" }, { label: "看情况，随大流", value: "S" }] },
-    { text: "你更喜欢的旅行方式是：", options: [{ label: "自由行，走到哪玩到哪", value: "P" }, { label: "跟团，省心省力", value: "J" }, { label: "深度游，了解当地文化", value: "N" }, { label: "打卡热门景点，拍照留念", value: "S" }] },
-    { text: "你更常因为什么而开心？", options: [{ label: "完成了一个目标", value: "J" }, { label: "和喜欢的人在一起", value: "F" }, { label: "发现了一个新想法", value: "N" }, { label: "享受了一顿美食", value: "S" }] },
-    { text: "在小组作业中，你最受不了：", options: [{ label: "有人不按分工完成", value: "J" }, { label: "讨论半天没有结论", value: "T" }, { label: "有人被忽视或受委屈", value: "F" }, { label: "想法太保守没有新意", value: "N" }] },
-    { text: "你更倾向于：", options: [{ label: "同时做几件事，效率更高", value: "E" }, { label: "专注做一件事，做到最好", value: "I" }, { label: "先做紧急的，再做重要的", value: "J" }, { label: "想到哪做到哪", value: "P" }] },
-    { text: "你对“规则”的态度是：", options: [{ label: "规则是为了保障公平，应该遵守", value: "T" }, { label: "规则有时束缚人，可以变通", value: "P" }, { label: "规则背后要考虑人的感受", value: "F" }, { label: "有明确规则才让人安心", value: "J" }] },
-    { text: "你更容易被哪种人吸引？", options: [{ label: "聪明、有逻辑的人", value: "T" }, { label: "温暖、善解人意的人", value: "F" }, { label: "有趣、脑洞大的人", value: "N" }, { label: "靠谱、行动力强的人", value: "S" }] },
-    { text: "当你在网上看到一条争议新闻时，你会：", options: [{ label: "先看事实和证据", value: "T" }, { label: "关注当事人的处境和感受", value: "F" }, { label: "思考背后有没有更深层原因", value: "N" }, { label: "看有没有类似案例可对照", value: "S" }] },
-    { text: "你更愿意在哪种团队里工作？", options: [{ label: "气氛轻松，大家畅所欲言", value: "E" }, { label: "分工明确，各司其职", value: "J" }, { label: "能不断尝试新方向", value: "N" }, { label: "稳定踏实，少有变动", value: "S" }] },
-    { text: "你更常因为什么而焦虑？", options: [{ label: "计划被打乱", value: "J" }, { label: "和人发生冲突", value: "F" }, { label: "想不通问题的逻辑", value: "T" }, { label: "觉得生活缺少新意", value: "N" }] },
-    { text: "当你需要做重要决定时，你：", options: [{ label: "列出利弊清单，理性比较", value: "T" }, { label: "听听内心声音，哪个更安心", value: "F" }, { label: "参考别人类似的选择", value: "S" }, { label: "想象不同选择带来的未来", value: "N" }] },
-    { text: "你更习惯用什么方式记录生活？", options: [{ label: "拍照、写日记，留下细节", value: "S" }, { label: "在脑海里回味那些瞬间", value: "N" }, { label: "和朋友分享，边聊边记", value: "E" }, { label: "整理成时间线或清单", value: "J" }] },
-    { text: "面对一个你不太喜欢的同事，你会：", options: [{ label: "保持礼貌，维持表面和谐", value: "F" }, { label: "公事公办，不深交", value: "T" }, { label: "尽量避开，少接触", value: "I" }, { label: "试着找到共同话题", value: "E" }] },
-    { text: "你更看重一个方案的：", options: [{ label: "能否解决当前问题", value: "S" }, { label: "有没有长远的价值", value: "N" }, { label: "是否公平合理", value: "T" }, { label: "大家是否都能接受", value: "F" }] },
-    { text: "你更享受哪种周末？", options: [{ label: "安排好行程，充实度过", value: "J" }, { label: "睡到自然醒，随心安排", value: "P" }, { label: "和一大群朋友出去玩", value: "E" }, { label: "一个人做喜欢的事", value: "I" }] },
-    { text: "当别人向你请教问题时，你更愿意：", options: [{ label: "直接给出答案和方法", value: "S" }, { label: "引导他自己找到答案", value: "N" }, { label: "先问他现在感受如何", value: "F" }, { label: "帮他梳理问题的逻辑", value: "T" }] },
-    { text: "你更喜欢的阅读材料是：", options: [{ label: "实用指南和工具书", value: "S" }, { label: "科幻、哲学和思想类", value: "N" }, { label: "人物传记和故事", value: "F" }, { label: "历史和数据类", value: "T" }] },
-    { text: "你更常因为什么而改变主意？", options: [{ label: "看到更有力的证据", value: "T" }, { label: "感受到对方的真诚", value: "F" }, { label: "发现新的事实", value: "S" }, { label: "想到另一种可能性", value: "N" }] },
-    { text: "你更倾向于怎么面对失败？", options: [{ label: "分析原因，下次改进", value: "T" }, { label: "难过一阵，再重新振作", value: "F" }, { label: "接受它，继续往前走", value: "P" }, { label: "复盘全过程，找出漏洞", value: "J" }] },
-    { text: "在亲密关系中，你更看重：", options: [{ label: "彼此理解和情感共鸣", value: "F" }, { label: "共同成长和目标一致", value: "J" }, { label: "有说不完的新鲜话题", value: "N" }, { label: "生活上的默契和照顾", value: "S" }] },
-    { text: "你更常主动做的是：", options: [{ label: "发起聚会和活动", value: "E" }, { label: "在群里默默看消息", value: "I" }, { label: "规划下一步要做的事", value: "J" }, { label: "随时根据情况调整", value: "P" }] },
-    { text: "你更容易对什么产生兴趣？", options: [{ label: "能立刻上手的新玩意", value: "S" }, { label: "还没人探索过的领域", value: "N" }, { label: "能帮助别人的事情", value: "F" }, { label: "能证明对错的辩论", value: "T" }] },
-    { text: "你更希望别人怎么评价你？", options: [{ label: "聪明、有主见", value: "T" }, { label: "温暖、值得信赖", value: "F" }, { label: "有趣、有创意", value: "N" }, { label: "靠谱、说到做到", value: "S" }] },
-    { text: "面对一堆杂乱的信息，你会：", options: [{ label: "先分类整理，找出结构", value: "J" }, { label: "先抓住最关键的几条", value: "T" }, { label: "凭感觉挑感兴趣的看", value: "P" }, { label: "想想这些信息背后说明什么", value: "N" }] },
-    { text: "你更喜欢的休闲方式是：", options: [{ label: "户外运动或逛街", value: "E" }, { label: "宅家看剧或打游戏", value: "I" }, { label: "做手工、画画等创作", value: "N" }, { label: "整理收纳、做家务", value: "J" }] },
-    { text: "你更常在心里问自己：", options: [{ label: "这件事有没有用？", value: "S" }, { label: "这件事对我来说意味着什么？", value: "N" }, { label: "这样做对别人公平吗？", value: "F" }, { label: "这样做符合逻辑吗？", value: "T" }] },
-    { text: "当计划临时取消时，你：", options: [{ label: "有点失落，但很快另作安排", value: "P" }, { label: "感到烦躁，不喜欢被打乱", value: "J" }, { label: "正好可以休息一下", value: "I" }, { label: "马上联系别人看有没有新安排", value: "E" }] },
-    { text: "你更欣赏的领导风格是：", options: [{ label: "果断决策，目标明确", value: "T" }, { label: "关心下属，善于激励", value: "F" }, { label: "给空间，鼓励创新", value: "N" }, { label: "流程清晰，赏罚分明", value: "J" }] },
-    { text: "你更常记住的是：", options: [{ label: "别人对你说过的话", value: "T" }, { label: "别人对你的态度", value: "F" }, { label: "当时的场景和细节", value: "S" }, { label: "那件事给你的整体感觉", value: "N" }] },
-    { text: "你更愿意把时间花在：", options: [{ label: "提升现有技能", value: "S" }, { label: "探索全新领域", value: "N" }, { label: "维系重要关系", value: "F" }, { label: "完成既定目标", value: "J" }] },
-    { text: "你更容易被哪种说法打动？", options: [{ label: "“这样做效率最高”", value: "T" }, { label: "“这样做对大家都好”", value: "F" }, { label: "“这样做很有新意”", value: "N" }, { label: "“这样做最稳妥”", value: "S" }] },
-    { text: "你更常感到满足的时刻是：", options: [{ label: "完成清单上的所有事项", value: "J" }, { label: "突然想通一个难题", value: "N" }, { label: "和喜欢的人待在一起", value: "F" }, { label: "享受了一顿好饭", value: "S" }] },
-    { text: "你更倾向于怎么表达关心？", options: [{ label: "帮对方解决实际问题", value: "T" }, { label: "陪对方聊天、听倾诉", value: "F" }, { label: "送对方喜欢的小礼物", value: "S" }, { label: "给对方空间自己消化", value: "I" }] },
-    { text: "你更喜欢的天气是：", options: [{ label: "晴朗温暖，适合出门", value: "E" }, { label: "阴雨绵绵，适合宅家", value: "I" }, { label: "四季分明，各有特色", value: "S" }, { label: "变化多端，充满惊喜", value: "N" }] },
-    { text: "你更常因为什么而后悔？", options: [{ label: "话说得太直伤人", value: "T" }, { label: "没有及时表达心意", value: "F" }, { label: "计划没有执行到位", value: "J" }, { label: "太保守错过了机会", value: "P" }] },
-    { text: "你更希望自己成为：", options: [{ label: "专业领域的高手", value: "S" }, { label: "有远见的开创者", value: "N" }, { label: "温暖可靠的支持者", value: "F" }, { label: "高效果断的决策者", value: "T" }] },
-    { text: "你更常怎么处理情绪？", options: [{ label: "找朋友说出来", value: "E" }, { label: "自己慢慢消化", value: "I" }, { label: "分析情绪从哪来", value: "T" }, { label: "做点别的转移注意力", value: "P" }] },
-    { text: "你更看重一段关系里的：", options: [{ label: "真诚和理解", value: "F" }, { label: "共同目标和成长", value: "J" }, { label: "有趣和新鲜感", value: "N" }, { label: "稳定和陪伴", value: "S" }] },
-    { text: "你更愿意在哪种环境里生活？", options: [{ label: "繁华便利的城市", value: "E" }, { label: "安静舒适的小镇", value: "I" }, { label: "有文化底蕴的地方", value: "N" }, { label: "干净整齐的社区", value: "J" }] },
-    { text: "你更常对什么感到不耐烦？", options: [{ label: "反复讨论没有结论", value: "T" }, { label: "有人被冷落或受委屈", value: "F" }, { label: "计划总被临时改变", value: "J" }, { label: "一成不变没有新意", value: "N" }] },
-    { text: "你更愿意怎么度过生日？", options: [{ label: "和一大群朋友庆祝", value: "E" }, { label: "和少数亲近的人吃饭", value: "I" }, { label: "安排一场特别的旅行", value: "N" }, { label: "按自己习惯的节奏过", value: "P" }] },
-    { text: "你更常被什么吸引注意力？", options: [{ label: "眼前具体的东西", value: "S" }, { label: "脑海里冒出的念头", value: "N" }, { label: "周围人的情绪变化", value: "F" }, { label: "事情背后的规律", value: "T" }] },
-    { text: "你更愿意在团队里负责：", options: [{ label: "统筹规划和进度", value: "J" }, { label: "创意和方向", value: "N" }, { label: "沟通和协调", value: "F" }, { label: "执行和落地", value: "S" }] },
-    { text: "你更常因为什么而失眠？", options: [{ label: "想太多未来的事", value: "N" }, { label: "担心关系出问题", value: "F" }, { label: "事情没做完，心里不踏实", value: "J" }, { label: "白天太兴奋，晚上静不下来", value: "E" }] },
-    { text: "你更喜欢的相处方式是：", options: [{ label: "一起做点具体的事", value: "S" }, { label: "一起聊想法和未来", value: "N" }, { label: "互相倾听和支持", value: "F" }, { label: "各忙各的，偶尔互动", value: "I" }] },
-    { text: "你更常怎么看待自己？", options: [{ label: "行动力强，说做就做", value: "E" }, { label: "想得多，做得少", value: "I" }, { label: "理性，但有时太冷", value: "T" }, { label: "感性，但有时太软", value: "F" }] },
-    { text: "你更愿意把精力放在：", options: [{ label: "把擅长的事做得更好", value: "S" }, { label: "尝试没做过的事", value: "N" }, { label: "维护好重要的人", value: "F" }, { label: "完成长期目标", value: "J" }] },
-    { text: "你更常被人说：", options: [{ label: "太较真", value: "T" }, { label: "太敏感", value: "F" }, { label: "太跳脱", value: "N" }, { label: "太固执", value: "J" }] },
-    { text: "你更享受哪种成就感？", options: [{ label: "被人需要和信任", value: "F" }, { label: "解决了一个难题", value: "T" }, { label: "完成了一个计划", value: "J" }, { label: "体验了新鲜事物", value: "N" }] },
-    { text: "你更倾向于在什么时候做决定？", options: [{ label: "信息收集够了就做", value: "S" }, { label: "想到就做，先试再说", value: "P" }, { label: "等内心确定了再做", value: "F" }, { label: "分析清楚利弊再做", value: "T" }] },
-    { text: "你更希望自己的生活：", options: [{ label: "规律有序，心里踏实", value: "J" }, { label: "自由灵活，随遇而安", value: "P" }, { label: "热闹充实，有人陪伴", value: "E" }, { label: "安静自在，不被打扰", value: "I" }] },
-    { text: "你更常怎么看待“不同意见”？", options: [{ label: "有分歧才能更接近真相", value: "T" }, { label: "尽量求同存异，别伤感情", value: "F" }, { label: "多听听，说不定有新启发", value: "N" }, { label: "还是按原来稳妥的来", value: "S" }] },
-    { text: "你更愿意在哪个阶段花最多精力？", options: [{ label: "规划阶段，想清楚再动", value: "J" }, { label: "执行阶段，边做边改", value: "P" }, { label: "创意阶段，打开脑洞", value: "N" }, { label: "收尾阶段，确保落地", value: "S" }] },
-    { text: "你更常因为什么而对一个人失望？", options: [{ label: "不守承诺", value: "J" }, { label: "不讲道理", value: "T" }, { label: "冷漠不关心人", value: "F" }, { label: "太死板没意思", value: "N" }] },
-    { text: "你更愿意选择哪种方式放松？", options: [{ label: "约朋友吃饭聊天", value: "E" }, { label: "一个人看场电影", value: "I" }, { label: "学点新东西", value: "N" }, { label: "把家里收拾干净", value: "J" }] },
-    { text: "你更常依靠什么做判断？", options: [{ label: "过往的类似经验", value: "S" }, { label: "对未来的直觉", value: "N" }, { label: "事实和逻辑", value: "T" }, { label: "内心的感受", value: "F" }] },
-    { text: "你更希望别人对你说：", options: [{ label: "“你做得对，逻辑很清楚”", value: "T" }, { label: "“有你在，我觉得很安心”", value: "F" }, { label: "“你这个想法真有意思”", value: "N" }, { label: "“交给你，我放心”", value: "S" }] },
-    { text: "你更常怎么面对无聊？", options: [{ label: "找人聊天，热闹起来", value: "E" }, { label: "发呆或睡觉", value: "I" }, { label: "找点没做过的事试试", value: "N" }, { label: "把待办清单拿出来做", value: "J" }] },
-    { text: "你更愿意把家布置成：", options: [{ label: "干净整齐，东西都有固定位置", value: "J" }, { label: "随性舒服，东西顺手就好", value: "P" }, { label: "有设计感，体现品味", value: "N" }, { label: "实用为主，方便生活", value: "S" }] },
-    { text: "你更常怎么看待“失败”？", options: [{ label: "一次结果，不代表全部", value: "P" }, { label: "说明方法有问题，要调整", value: "T" }, { label: "很难过，需要时间缓过来", value: "F" }, { label: "要认真复盘，避免再犯", value: "J" }] },
-    { text: "你更愿意和什么样的人做朋友？", options: [{ label: "能一起玩、气氛轻松的人", value: "E" }, { label: "能深入聊天、彼此理解的人", value: "I" }, { label: "有想法、能互相启发的人", value: "N" }, { label: "靠谱、守时守约的人", value: "S" }] },
-    { text: "你更常因为什么而感到充实？", options: [{ label: "完成了计划中的事", value: "J" }, { label: "学到了新东西", value: "N" }, { label: "帮助了别人", value: "F" }, { label: "享受了当下的美好", value: "S" }] },
-    { text: "你更倾向于怎么看待“未来”？", options: [{ label: "充满不确定，但值得探索", value: "N" }, { label: "靠现在的努力一步步铺成", value: "S" }, { label: "需要提前规划和准备", value: "J" }, { label: "走一步看一步，顺其自然", value: "P" }] },
-    { text: "在需要即兴发言的场合，你：", options: [{ label: "很快就能组织语言开口", value: "E" }, { label: "先在脑子里过一遍再说", value: "I" }, { label: "想到什么说什么，不预设", value: "P" }, { label: "先讲结论再补细节", value: "T" }] },
-    { text: "你更愿意怎样学习新知识？", options: [{ label: "跟着课程一步步学", value: "J" }, { label: "按兴趣跳着看", value: "P" }, { label: "先看实际应用案例", value: "S" }, { label: "先理解整体理论框架", value: "N" }] },
-    { text: "当朋友做出让你不舒服的事，你会：", options: [{ label: "直接告诉对方你的感受", value: "E" }, { label: "先忍着，找机会再说", value: "I" }, { label: "就事论事，指出问题", value: "T" }, { label: "考虑对方是不是有难处", value: "F" }] },
-    { text: "你更喜欢的居住环境是：", options: [{ label: "生活便利、邻里热闹", value: "E" }, { label: "安静私密、少被打扰", value: "I" }, { label: "有历史感、有故事的地方", value: "N" }, { label: "设施齐全、干净整洁", value: "S" }] },
-    { text: "你更常因为什么而改变计划？", options: [{ label: "突然有了更好的点子", value: "N" }, { label: "朋友需要你帮忙", value: "F" }, { label: "发现原计划有漏洞", value: "T" }, { label: "身体状态不太好", value: "S" }] },
-    { text: "你更愿意在冲突中扮演：", options: [{ label: "把问题摆到桌面上的人", value: "T" }, { label: "缓和气氛、找台阶的人", value: "F" }, { label: "先冷静观察再介入的人", value: "I" }, { label: "主动沟通、推动解决的人", value: "E" }] },
-    { text: "你更常因为什么而感叹“真好”？", options: [{ label: "看到一件事被高效完成", value: "T" }, { label: "感受到人与人之间的温暖", value: "F" }, { label: "发现一个绝妙的创意", value: "N" }, { label: "享受了一顿美味", value: "S" }] },
-    { text: "你更倾向于怎么面对未知？", options: [{ label: "先做好风险评估", value: "T" }, { label: "相信直觉，走一步看一步", value: "N" }, { label: "尽量准备充分再行动", value: "J" }, { label: "先试试看，不行再撤", value: "P" }] },
-    { text: "你更愿意把重要的事告诉谁？", options: [{ label: "很多朋友，喜欢分享", value: "E" }, { label: "一两个最信任的人", value: "I" }, { label: "能给出理性建议的人", value: "T" }, { label: "能理解你情绪的人", value: "F" }] },
-    { text: "你更喜欢的会议风格是：", options: [{ label: "议程清晰、按时结束", value: "J" }, { label: "自由讨论、碰撞想法", value: "N" }, { label: "结论明确、责任到人", value: "T" }, { label: "气氛融洽、人人发言", value: "F" }] },
-    { text: "你更常因为什么而感动？", options: [{ label: "有人默默为你付出", value: "F" }, { label: "一个精妙的设计或逻辑", value: "T" }, { label: "一个充满想象力的作品", value: "N" }, { label: "一个真实而具体的瞬间", value: "S" }] },
-    { text: "你更愿意怎样度过一个雨天？", options: [{ label: "约朋友来家里玩", value: "E" }, { label: "一个人窝着看书", value: "I" }, { label: "整理房间、做点家务", value: "J" }, { label: "想干什么就干什么", value: "P" }] },
-    { text: "你更看重一段合作中的：", options: [{ label: "目标是否清晰", value: "J" }, { label: "分工是否合理", value: "T" }, { label: "氛围是否舒服", value: "F" }, { label: "有没有新意", value: "N" }] },
-    { text: "你更常因为什么而觉得累？", options: [{ label: "社交太多", value: "I" }, { label: "一个人待太久", value: "E" }, { label: "计划总被打乱", value: "J" }, { label: "重复做同样的事", value: "N" }] },
-    { text: "你更愿意用哪种方式纪念一件事？", options: [{ label: "写下来，留下具体记录", value: "S" }, { label: "在心里默默记住感觉", value: "N" }, { label: "和朋友一起回顾", value: "E" }, { label: "整理成相册或清单", value: "J" }] },
-    { text: "你更常因为什么而改变对一个人的看法？", options: [{ label: "对方在关键时刻的表现", value: "S" }, { label: "对方长期的态度", value: "F" }, { label: "对方逻辑上的漏洞", value: "T" }, { label: "对方展现出的新可能", value: "N" }] },
-    { text: "你更愿意在什么状态下做创意工作？", options: [{ label: "有明确截止日期时", value: "J" }, { label: "灵感来了就做", value: "P" }, { label: "和他人讨论碰撞时", value: "E" }, { label: "独处安静时", value: "I" }] },
-    { text: "你更常因为什么而坚持一件事？", options: [{ label: "它有用、能看到结果", value: "S" }, { label: "它符合你的价值观", value: "F" }, { label: "它有趣、有挑战", value: "N" }, { label: "已经开始了，不想半途而废", value: "J" }] },
-    { text: "你更希望别人理解你的：", options: [{ label: "想法和逻辑", value: "T" }, { label: "感受和动机", value: "F" }, { label: "对未来的设想", value: "N" }, { label: "当下的状态", value: "S" }] },
-    { text: "你更愿意把一次旅行的重点放在：", options: [{ label: "体验当地生活", value: "S" }, { label: "感受不同的文化", value: "N" }, { label: "和同行的人相处", value: "F" }, { label: "按计划走完行程", value: "J" }] },
-    { text: "你更常因为什么而对一个方案说“不”？", options: [{ label: "逻辑站不住脚", value: "T" }, { label: "会伤害到某些人", value: "F" }, { label: "太保守没有突破", value: "N" }, { label: "执行起来太麻烦", value: "S" }] },
-    { text: "你更愿意在什么情况下接受一个新想法？", options: [{ label: "有成功案例可参考", value: "S" }, { label: "逻辑上说得通", value: "T" }, { label: "能打动你的心", value: "F" }, { label: "能打开新的可能性", value: "N" }] },
-    { text: "你更愿意在什么情况下主动道歉？", options: [{ label: "意识到自己确实错了", value: "T" }, { label: "不想让关系继续僵着", value: "F" }, { label: "对方给了台阶", value: "P" }, { label: "冷静下来之后", value: "I" }] }
-  ];
-
-  // ============================================================
-  // 200题（深度思考版）独立题库
-  // ============================================================
-  const DEEP_BASE = [
-    { text: "深夜独自一人时，你脑海里更常浮现的是：", options: [{ label: "今天发生的一件件具体的事", value: "S" }, { label: "关于人生和未来的宏大设想", value: "N" }, { label: "某段关系里没说清楚的话", value: "F" }, { label: "某个问题还没想通的逻辑", value: "T" }] },
-    { text: "接到一个完全陌生领域的任务，你第一反应：", options: [{ label: "找模板，先照着做", value: "S" }, { label: "先想有没有颠覆性的做法", value: "N" }, { label: "找人一起讨论着推进", value: "E" }, { label: "关起门来自己研究透", value: "I" }] },
-    { text: "团队协作中，你最在意的是：", options: [{ label: "进度是否按节点推进", value: "J" }, { label: "每个人的感受是否被照顾", value: "F" }, { label: "方案逻辑是否严密", value: "T" }, { label: "有没有激发出新想法", value: "N" }] },
-    { text: "你更愿意用哪种方式让别人接受你的观点？", options: [{ label: "摆出详实的数据和事实", value: "S" }, { label: "描绘一个令人向往的愿景", value: "N" }, { label: "把因果逻辑一步步讲透", value: "T" }, { label: "先唤起对方的共情", value: "F" }] },
-    { text: "当你的计划被意外打乱时，你会：", options: [{ label: "立刻制定新的替代计划", value: "J" }, { label: "顺势而为，看看会走向哪里", value: "P" }, { label: "先抱怨几句再重新调整", value: "E" }, { label: "默默重新梳理一遍安排", value: "I" }] },
-    { text: "你更欣赏哪种类型的电影？", options: [{ label: "真实细腻的纪录片", value: "S" }, { label: "烧脑的多线科幻片", value: "N" }, { label: "催人泪下的情感片", value: "F" }, { label: "层层反转的悬疑推理", value: "T" }] },
-    { text: "在一场朋友聚会中，你更常是：", options: [{ label: "主动张罗、带动全场的人", value: "E" }, { label: "和固定一两人聊到底的人", value: "I" }, { label: "留意谁被冷落的人", value: "F" }, { label: "抛出有趣话题的人", value: "N" }] },
-    { text: "你认为一个人最重要的品质是：", options: [{ label: "可靠、守承诺", value: "J" }, { label: "善良、有同理心", value: "F" }, { label: "聪明、有逻辑", value: "T" }, { label: "开放、有想象力", value: "N" }] },
-    { text: "你更常因为什么而主动去学习？", options: [{ label: "工作需要立刻能用上", value: "S" }, { label: "好奇某个领域背后的原理", value: "N" }, { label: "想让自己更有竞争力", value: "T" }, { label: "想更好地帮助别人", value: "F" }] },
-    { text: "当别人向你提出批评时，你首先：", options: [{ label: "分析这条批评是否有道理", value: "T" }, { label: "感受对方是不是真诚", value: "F" }, { label: "回想当时具体发生了什么", value: "S" }, { label: "想到批评背后可能的深意", value: "N" }] },
-    { text: "你更愿意在什么样的领导下工作？", options: [{ label: "目标清晰、赏罚分明", value: "J" }, { label: "给予信任、放手让你做", value: "P" }, { label: "善于沟通、关心下属", value: "F" }, { label: "思路开阔、鼓励创新", value: "N" }] },
-    { text: "面对一段关系中的矛盾，你更倾向于：", options: [{ label: "把问题讲清楚、讲逻辑", value: "T" }, { label: "先照顾对方的情绪", value: "F" }, { label: "等双方都冷静了再说", value: "I" }, { label: "主动约对方当面聊", value: "E" }] },
-    { text: "你更常被什么类型的工作吸引？", options: [{ label: "有明确流程和标准", value: "S" }, { label: "需要不断创新突破", value: "N" }, { label: "能独立深度完成", value: "I" }, { label: "需要频繁与人协作", value: "E" }] },
-    { text: "在你看来，“自由”更接近于：", options: [{ label: "不受规则约束", value: "P" }, { label: "拥有更多选择权", value: "N" }, { label: "内心不被他人影响", value: "I" }, { label: "能按计划掌控生活", value: "J" }] },
-    { text: "面对一项需要长期投入的事，你会：", options: [{ label: "拆成小目标逐个完成", value: "J" }, { label: "靠兴趣推动，不想太远", value: "P" }, { label: "先评估投入产出比", value: "T" }, { label: "因为热爱所以坚持", value: "F" }] },
-    { text: "你更常怎么判断一件事值不值得做？", options: [{ label: "看它是否有实际结果", value: "S" }, { label: "看它能否带来新的可能", value: "N" }, { label: "看它是否符合原则", value: "T" }, { label: "看它是否让内心安宁", value: "F" }] },
-    { text: "在饭桌上，你更常：", options: [{ label: "主导话题，活跃气氛", value: "E" }, { label: "安静吃饭，偶尔插话", value: "I" }, { label: "留意谁被冷落", value: "F" }, { label: "聊些有深度的话题", value: "N" }] },
-    { text: "你更愿意把一次成功归因于：", options: [{ label: "扎实的经验积累", value: "S" }, { label: "独特的想法和眼光", value: "N" }, { label: "严谨的分析和判断", value: "T" }, { label: "团队的支持与信任", value: "F" }] },
-    { text: "当你需要快速做出反应时，你更依赖：", options: [{ label: "直觉和第一感觉", value: "N" }, { label: "过往类似的经验", value: "S" }, { label: "冷静的逻辑推演", value: "T" }, { label: "对他人的观察", value: "F" }] },
-    { text: "你更喜欢的休息方式是：", options: [{ label: "和朋友约饭聊天", value: "E" }, { label: "一个人宅着放空", value: "I" }, { label: "看剧刷视频图轻松", value: "S" }, { label: "看书思考图深度", value: "N" }] },
-    { text: "你更难以忍受哪种人？", options: [{ label: "做事没有条理的人", value: "J" }, { label: "冷漠不近人情的人", value: "F" }, { label: "不讲逻辑乱说的人", value: "T" }, { label: "死板没有新意的人", value: "N" }] },
-    { text: "当你在一个领域做到熟练后，你会：", options: [{ label: "继续精进成为专家", value: "S" }, { label: "寻找新的领域挑战", value: "N" }, { label: "总结方法教给别人", value: "F" }, { label: "思考如何优化效率", value: "T" }] },
-    { text: "你更愿意用什么词形容自己？", options: [{ label: "热情、爱张罗", value: "E" }, { label: "安静、有深度", value: "I" }, { label: "务实、靠得住", value: "S" }, { label: "灵性、有想法", value: "N" }] },
-    { text: "面对一项需要照顾他人感受的决定，你会：", options: [{ label: "优先考虑对大家的影响", value: "F" }, { label: "先看是否符合规则", value: "T" }, { label: "想想有没有折中方案", value: "N" }, { label: "参考过往类似处理", value: "S" }] },
-    { text: "你更常因为什么而感到骄傲？", options: [{ label: "把计划按时完成", value: "J" }, { label: "想出了一个好点子", value: "N" }, { label: "帮助他人解决了困难", value: "F" }, { label: "把一件事做到极致", value: "S" }] },
-    { text: "当你遇到一个全新的问题，你会先：", options: [{ label: "查资料找原理", value: "N" }, { label: "找类似案例参考", value: "S" }, { label: "和他人讨论", value: "E" }, { label: "自己静下来想", value: "I" }] },
-    { text: "你更愿意在什么时候与朋友联系？", options: [{ label: "开心的时候想分享", value: "E" }, { label: "难过的时候想倾诉", value: "F" }, { label: "有事的时候才联系", value: "T" }, { label: "想起来就偶尔问候", value: "I" }] },
-    { text: "你更看重一个人的：", options: [{ label: "可靠性", value: "S" }, { label: "创造力", value: "N" }, { label: "原则性", value: "T" }, { label: "温度感", value: "F" }] },
-    { text: "对于“改变”，你的态度是：", options: [{ label: "乐于接受，喜欢新鲜", value: "N" }, { label: "保持谨慎，先观察", value: "S" }, { label: "如果能让事情更好就支持", value: "T" }, { label: "如果对大家有利就支持", value: "F" }] },
-    { text: "你在做一件事时，更常：", options: [{ label: "先想好整体再动手", value: "J" }, { label: "边做边调整思路", value: "P" }, { label: "按惯例稳稳推进", value: "S" }, { label: "不断冒出新点子", value: "N" }] },
-    { text: "当你和朋友计划一次旅行，你更在意：", options: [{ label: "行程安排是否合理", value: "J" }, { label: "大家都玩得开心吗", value: "F" }, { label: "能不能探索新地方", value: "N" }, { label: "预算和实用细节", value: "S" }] },
-    { text: "你更容易被什么样的观点说服？", options: [{ label: "有数据支撑的观点", value: "S" }, { label: "有远见和想象力的观点", value: "N" }, { label: "逻辑严密自洽的观点", value: "T" }, { label: "充满人文关怀的观点", value: "F" }] },
-    { text: "你更常怎么处理和他人的分歧？", options: [{ label: "就事论事讲道理", value: "T" }, { label: "先缓和气氛再说", value: "F" }, { label: "冷静一段时间再看", value: "I" }, { label: "主动开诚布公地谈", value: "E" }] },
-    { text: "你更愿意选择一份：", options: [{ label: "稳定但略显重复的工作", value: "S" }, { label: "有挑战但充满未知的工作", value: "N" }, { label: "能掌控节奏的工作", value: "J" }, { label: "弹性自由的工作", value: "P" }] },
-    { text: "你更常因为什么而深夜难眠？", options: [{ label: "白天思虑过多", value: "N" }, { label: "某件具体事没处理好", value: "S" }, { label: "担心关系是否出问题", value: "F" }, { label: "有一个逻辑没想通", value: "T" }] },
-    { text: "在人群中，你更常是那个：", options: [{ label: "发起话题的人", value: "E" }, { label: "安静倾听的人", value: "I" }, { label: "调节气氛的人", value: "F" }, { label: "提出新角度的人", value: "N" }] },
-    { text: "你更看重一份关系里的：", options: [{ label: "稳定和陪伴", value: "S" }, { label: "思想和灵魂的碰撞", value: "N" }, { label: "公平与尊重", value: "T" }, { label: "理解与包容", value: "F" }] },
-    { text: "你更希望自己成为一个：", options: [{ label: "靠得住的人", value: "S" }, { label: "有想象力的人", value: "N" }, { label: "讲原则的人", value: "T" }, { label: "有温度的人", value: "F" }] },
-    { text: "你更常因为什么而改变对一件事的看法？", options: [{ label: "看到更真实具体的例子", value: "S" }, { label: "想到一种全新的可能", value: "N" }, { label: "被人用逻辑说服", value: "T" }, { label: "被某件事触动内心", value: "F" }] },
-    { text: "你更愿意在什么状态下工作？", options: [{ label: "安静无打扰时", value: "I" }, { label: "有人一起讨论时", value: "E" }, { label: "有明确截止时间时", value: "J" }, { label: "灵感涌现时", value: "P" }] },
-    { text: "你更常因为什么而和某人成为朋友？", options: [{ label: "经常一起玩", value: "E" }, { label: "聊得来、懂彼此", value: "F" }, { label: "有共同目标", value: "J" }, { label: "能互相激发想法", value: "N" }] },
-    { text: "你更愿意怎么面对压力？", options: [{ label: "分解目标逐个击破", value: "J" }, { label: "先做点别的缓和一下", value: "P" }, { label: "找人聊聊释放情绪", value: "F" }, { label: "分析压力来源再处理", value: "T" }] },
-    { text: "你更常记住一段经历的：", options: [{ label: "具体细节和场景", value: "S" }, { label: "整体感受和意义", value: "N" }, { label: "别人怎么对你", value: "F" }, { label: "事情对错的判断", value: "T" }] },
-    { text: "你更愿意在一场讨论中：", options: [{ label: "提出创新观点", value: "N" }, { label: "梳理逻辑结构", value: "T" }, { label: "协调不同意见", value: "F" }, { label: "总结具体结论", value: "S" }] },
-    { text: "你更常因为什么而放弃一件事？", options: [{ label: "看不到实际结果", value: "S" }, { label: "觉得不够有趣了", value: "N" }, { label: "觉得不公平不合理", value: "T" }, { label: "觉得伤害到关系", value: "F" }] },
-    { text: "你更希望别人怎么看你？", options: [{ label: "热情、有活力", value: "E" }, { label: "深沉、有想法", value: "I" }, { label: "靠谱、有原则", value: "T" }, { label: "温暖、能依靠", value: "F" }] },
-    { text: "你更愿意用哪种方式度过一个下午？", options: [{ label: "约人喝茶聊天", value: "E" }, { label: "一个人看书写作", value: "I" }, { label: "研究一个具体问题", value: "T" }, { label: "随便走走感受生活", value: "P" }] },
-    { text: "你更常因为什么而感到充实？", options: [{ label: "完成了计划中的任务", value: "J" }, { label: "体验了新鲜的事物", value: "N" }, { label: "和喜欢的人相处", value: "F" }, { label: "享受了当下的安稳", value: "S" }] },
-    { text: "你更看重一个人说话时的：", options: [{ label: "事实是否准确", value: "S" }, { label: "有没有独到洞见", value: "N" }, { label: "逻辑是否严密", value: "T" }, { label: "是否真诚体贴", value: "F" }] },
-    { text: "你更愿意在什么情况下妥协？", options: [{ label: "为了推进事情", value: "J" }, { label: "为了保持关系", value: "F" }, { label: "为了换来新的可能", value: "N" }, { label: "为了省事不折腾", value: "S" }] },
-    { text: "你更常怎么看待“规则”？", options: [{ label: "是保障秩序的必要手段", value: "J" }, { label: "是限制自由的东西", value: "P" }, { label: "是公平的体现", value: "T" }, { label: "是照顾弱者的工具", value: "F" }] },
-    { text: "你更愿意在什么状态下做重要决定？", options: [{ label: "信息充足时", value: "S" }, { label: "内心有感觉时", value: "N" }, { label: "利弊分析清楚后", value: "T" }, { label: "和信任的人商量后", value: "F" }] },
-    { text: "你更常因为什么而欣赏一个人？", options: [{ label: "做事靠谱有始有终", value: "J" }, { label: "有想象力有创意", value: "N" }, { label: "逻辑清晰有主见", value: "T" }, { label: "待人真诚有温度", value: "F" }] },
-    { text: "你更愿意用什么方式记录一次旅行？", options: [{ label: "拍照写明信片", value: "S" }, { label: "写随笔记录感受", value: "N" }, { label: "和朋友随时分享", value: "E" }, { label: "整理成完整游记", value: "J" }] },
-    { text: "你更常因为什么而改变自己的习惯？", options: [{ label: "发现更高效的方法", value: "T" }, { label: "意识到对他人的影响", value: "F" }, { label: "看到实际效果不好", value: "S" }, { label: "想到全新的可能性", value: "N" }] },
-    { text: "你更喜欢的沟通方式是：", options: [{ label: "面对面直接说", value: "E" }, { label: "用文字慢慢写", value: "I" }, { label: "先讲事实再讲观点", value: "S" }, { label: "先讲感受再讲道理", value: "F" }] },
-    { text: "你更愿意如何度过困难时期？", options: [{ label: "一个人扛过去", value: "I" }, { label: "找人陪着一起扛", value: "E" }, { label: "想清问题根源再解决", value: "T" }, { label: "相信一切会好起来", value: "N" }] },
-    { text: "你更常因为什么而感到不满？", options: [{ label: "事情没有按计划进行", value: "J" }, { label: "有人受到了不公平对待", value: "F" }, { label: "讨论没有逻辑", value: "T" }, { label: "环境一成不变", value: "N" }] },
-    { text: "你更愿意在什么情况下做出重要承诺？", options: [{ label: "有把握做到时", value: "S" }, { label: "内心真正认可时", value: "F" }, { label: "逻辑上没问题时", value: "T" }, { label: "觉得有意义时", value: "N" }] },
-    { text: "你更常被什么类型的人吸引？", options: [{ label: "阳光热情的人", value: "E" }, { label: "深沉内敛的人", value: "I" }, { label: "务实可靠的人", value: "S" }, { label: "有思想有创意的人", value: "N" }] },
-    { text: "你更希望在团队中被看作：", options: [{ label: "带动气氛的人", value: "E" }, { label: "独立思考的人", value: "I" }, { label: "推动进度的人", value: "J" }, { label: "协调关系的人", value: "F" }] },
-    { text: "你更常因为什么而主动走出舒适区？", options: [{ label: "看到了实际好处", value: "S" }, { label: "对未知充满好奇", value: "N" }, { label: "想证明自己的判断", value: "T" }, { label: "为了在意的人", value: "F" }] },
-    { text: "你更愿意怎样面对他人的情绪？", options: [{ label: "先共情安抚", value: "F" }, { label: "先帮忙分析", value: "T" }, { label: "给出实际帮助", value: "S" }, { label: "引导他看到新可能", value: "N" }] },
-    { text: "你更常因为什么而觉得某件事值得？", options: [{ label: "带来了具体成果", value: "S" }, { label: "打开了新的视野", value: "N" }, { label: "帮助了别人", value: "F" }, { label: "完成了既定目标", value: "J" }] },
-    { text: "你更愿意在什么样的人际关系中？", options: [{ label: "热闹、常聚", value: "E" }, { label: "安静、少而深", value: "I" }, { label: "有明确边界", value: "T" }, { label: "充满理解与包容", value: "F" }] },
-    { text: "你更常因为什么而做出让步？", options: [{ label: "怕影响关系", value: "F" }, { label: "觉得争下去没意义", value: "P" }, { label: "对方说得有道理", value: "T" }, { label: "想让事情顺利推进", value: "J" }] },
-    { text: "你更希望自己拥有哪种能力？", options: [{ label: "把事做扎实的能力", value: "S" }, { label: "看见未来的洞察力", value: "N" }, { label: "看穿本质的判断力", value: "T" }, { label: "理解他人的共情力", value: "F" }] },
-    { text: "你更常怎么看待“成功”？", options: [{ label: "达成具体目标", value: "J" }, { label: "不断突破自我", value: "N" }, { label: "被人认可和信任", value: "F" }, { label: "生活稳定踏实", value: "S" }] },
-    { text: "你更愿意用什么方式应对孤独？", options: [{ label: "找人陪，热闹起来", value: "E" }, { label: "享受一个人的安静", value: "I" }, { label: "沉浸在思考里", value: "T" }, { label: "去感受生活的细节", value: "S" }] },
-    { text: "你更常因为什么而对未来感到期待？", options: [{ label: "有具体的目标要实现", value: "J" }, { label: "有无限的可能在展开", value: "N" }, { label: "有想陪伴的人在身边", value: "F" }, { label: "日子会越来越稳", value: "S" }] },
-    { text: "你更愿意如何面对自己的缺点？", options: [{ label: "分析原因再改进", value: "T" }, { label: "接纳它并与它共处", value: "F" }, { label: "想办法绕开它", value: "P" }, { label: "相信它会慢慢改变", value: "N" }] },
-    { text: "你更常因为什么而愿意帮助别人？", options: [{ label: "对方确实需要", value: "S" }, { label: "觉得这是应该的", value: "T" }, { label: "看不得别人难受", value: "F" }, { label: "能从中收获新东西", value: "N" }] },
-    { text: "你更愿意在什么样的环境里放松？", options: [{ label: "热闹的人群", value: "E" }, { label: "安静的独处", value: "I" }, { label: "有明确规则的空间", value: "J" }, { label: "自由随性的空间", value: "P" }] },
-    { text: "你更常怎么看待“错误”？", options: [{ label: "是学习的机会", value: "N" }, { label: "说明方法有问题", value: "T" }, { label: "需要认真复盘", value: "J" }, { label: "尽量少犯就行", value: "S" }] },
-    { text: "你更愿意如何度过一段空闲时间？", options: [{ label: "约人出去玩", value: "E" }, { label: "一个人看书", value: "I" }, { label: "研究感兴趣的事", value: "N" }, { label: "把待办清一清", value: "J" }] },
-    { text: "你更常因为什么而愿意尝试新事物？", options: [{ label: "看到别人做成功了", value: "S" }, { label: "觉得它很有意义", value: "F" }, { label: "觉得它很有趣", value: "N" }, { label: "觉得它合乎逻辑", value: "T" }] },
-    { text: "你更希望自己在别人心中是：", options: [{ label: "有趣的人", value: "N" }, { label: "靠谱的人", value: "S" }, { label: "有原则的人", value: "T" }, { label: "温暖的人", value: "F" }] },
-    { text: "你更愿意在什么状态下与他人合作？", options: [{ label: "分工明确时", value: "J" }, { label: "自由发挥时", value: "P" }, { label: "目标一致时", value: "T" }, { label: "彼此信任时", value: "F" }] },
-    { text: "你更常因为什么而改变对某件事的态度？", options: [{ label: "看到新的事实", value: "S" }, { label: "想到新的可能", value: "N" }, { label: "被逻辑说服", value: "T" }, { label: "被打动内心", value: "F" }] },
-    { text: "你更愿意如何面对一段关系的结束？", options: [{ label: "理性接受、向前看", value: "T" }, { label: "需要时间难过一阵", value: "F" }, { label: "继续忙自己的事", value: "P" }, { label: "复盘问题出在哪里", value: "J" }] },
-    { text: "你更常因为什么而感到幸福？", options: [{ label: "生活安稳有序", value: "J" }, { label: "发现新的可能", value: "N" }, { label: "与人真心相处", value: "F" }, { label: "享受当下的美好", value: "S" }] },
-    { text: "你更愿意在什么样的情况下表达自己？", options: [{ label: "有人愿意听时", value: "E" }, { label: "自己真的想清楚后", value: "I" }, { label: "觉得有必要说清楚时", value: "T" }, { label: "觉得能帮到别人时", value: "F" }] },
-    { text: "你更常因为什么而愿意坚持长期做一件事？", options: [{ label: "看到了实际回报", value: "S" }, { label: "相信它有意义", value: "F" }, { label: "觉得它有趣", value: "N" }, { label: "已经形成习惯", value: "J" }] },
-    { text: "你更愿意如何对待别人的不同意见？", options: [{ label: "认真分析是否有理", value: "T" }, { label: "先尊重再考虑", value: "F" }, { label: "听听有没有新启发", value: "N" }, { label: "参考过往类似经验", value: "S" }] },
-    { text: "你更常因为什么而选择沉默？", options: [{ label: "不想引起冲突", value: "F" }, { label: "觉得没必要说", value: "I" }, { label: "还没想清楚", value: "T" }, { label: "觉得说了也没用", value: "P" }] },
-    { text: "你更愿意在什么状态下面对挑战？", options: [{ label: "有清晰计划时", value: "J" }, { label: "有信任的伙伴时", value: "F" }, { label: "能看到新的可能时", value: "N" }, { label: "觉得有把握时", value: "S" }] },
-    { text: "你更常因为什么而愿意承担责任？", options: [{ label: "这是应该做的", value: "T" }, { label: "不想让别人失望", value: "F" }, { label: "想推进事情进展", value: "J" }, { label: "相信自己能做好", value: "S" }] },
-    { text: "你更愿意如何看待自己的过去？", options: [{ label: "那是经验的积累", value: "S" }, { label: "那是成长的过程", value: "N" }, { label: "有遗憾也有收获", value: "F" }, { label: "需要理性复盘", value: "T" }] },
-    { text: "你更常因为什么而对一个人产生信任？", options: [{ label: "他做事靠谱", value: "S" }, { label: "他真诚待人", value: "F" }, { label: "他逻辑清晰", value: "T" }, { label: "他言行一致", value: "J" }] },
-    { text: "你更愿意如何规划未来？", options: [{ label: "制定清晰的长远计划", value: "J" }, { label: "保持开放、随遇而安", value: "P" }, { label: "依据现实逐步推进", value: "S" }, { label: "大胆设想、灵活调整", value: "N" }] },
-    { text: "你更常因为什么而感到平静？", options: [{ label: "生活井然有序", value: "J" }, { label: "内心想通了一件事", value: "N" }, { label: "和信任的人在一起", value: "F" }, { label: "享受简单的小事", value: "S" }] },
-    { text: "你更愿意在什么样的状态下面对批评？", options: [{ label: "对方讲得有道理时", value: "T" }, { label: "对方态度真诚时", value: "F" }, { label: "对方给出具体例子时", value: "S" }, { label: "对方能看到更大可能时", value: "N" }] },
-    { text: "你更常因为什么而改变自己的生活节奏？", options: [{ label: "身体或状态需要", value: "S" }, { label: "有了新的目标", value: "J" }, { label: "想尝试新的可能", value: "N" }, { label: "在意的人需要", value: "F" }] },
-    { text: "你更愿意如何看待自己的情绪？", options: [{ label: "它是真实的信号", value: "F" }, { label: "需要冷静分析", value: "T" }, { label: "来了又走，不必太在意", value: "P" }, { label: "它反映内心的需要", value: "N" }] },
-    { text: "你更常因为什么而愿意走出熟悉的环境？", options: [{ label: "看到了明确的机会", value: "S" }, { label: "好奇外面有什么", value: "N" }, { label: "想证明自己", value: "T" }, { label: "想照顾重要的人", value: "F" }] },
-    { text: "你更愿意在什么样的关系中感到安全？", options: [{ label: "有明确规则和边界", value: "T" }, { label: "彼此真诚、互相理解", value: "F" }, { label: "稳定、少变动", value: "S" }, { label: "彼此尊重成长空间", value: "N" }] },
-    { text: "你更常因为什么而愿意主动联系一个人？", options: [{ label: "想热闹热闹", value: "E" }, { label: "想聊聊最近的想法", value: "N" }, { label: "关心他的近况", value: "F" }, { label: "有事需要沟通", value: "T" }] },
-    { text: "你更愿意如何对待时间？", options: [{ label: "安排清楚、不浪费", value: "J" }, { label: "灵活安排、顺其自然", value: "P" }, { label: "花在值得的事上", value: "T" }, { label: "花在重要的人身上", value: "F" }] },
-    { text: "你更常因为什么而感到有力量？", options: [{ label: "完成了目标", value: "J" }, { label: "想到新的可能", value: "N" }, { label: "被人信任依靠", value: "F" }, { label: "生活安稳踏实", value: "S" }] },
-    { text: "你更愿意在什么样的状态下做出改变？", options: [{ label: "看到现实问题", value: "S" }, { label: "内心真正渴望", value: "F" }, { label: "逻辑上必须如此", value: "T" }, { label: "看到新的可能", value: "N" }] },
-    { text: "你更常因为什么而愿意放下执念？", options: [{ label: "想通了其中的道理", value: "T" }, { label: "不想再为难自己", value: "F" }, { label: "觉得可以顺其自然", value: "P" }, { label: "看到了新的方向", value: "N" }] },
-    { text: "你更愿意如何看待他人的不同？", options: [{ label: "各有各的活法", value: "F" }, { label: "不同才有启发", value: "N" }, { label: "只要讲道理就行", value: "T" }, { label: "习惯就好", value: "S" }] },
-    { text: "你更常因为什么而愿意主动表达关心？", options: [{ label: "对方确实需要", value: "S" }, { label: "内心被触动", value: "F" }, { label: "觉得应该如此", value: "T" }, { label: "想给对方力量", value: "N" }] },
-    { text: "你更愿意如何理解“成长”？", options: [{ label: "把事做得更好", value: "S" }, { label: "看到更大的世界", value: "N" }, { label: "变得更理性清醒", value: "T" }, { label: "变得更懂人心", value: "F" }] },
-    { text: "你更常因为什么而感到满足？", options: [{ label: "计划如预期完成", value: "J" }, { label: "体验了新鲜事物", value: "N" }, { label: "被人真心需要", value: "F" }, { label: "享受了当下安稳", value: "S" }] },
-    { text: "你更愿意如何面对一个未知的领域？", options: [{ label: "先看看现有资料", value: "S" }, { label: "大胆猜想它的可能", value: "N" }, { label: "分析它的结构与逻辑", value: "T" }, { label: "找人一起探索", value: "E" }] },
-    { text: "你更常因为什么而愿意听别人说完？", options: [{ label: "他说的有具体内容", value: "S" }, { label: "他看起来很真诚", value: "F" }, { label: "想弄清他的逻辑", value: "T" }, { label: "想看看有没有新视角", value: "N" }] },
-    { text: "你更愿意如何看待“失败的关系”？", options: [{ label: "是经验积累", value: "S" }, { label: "是成长的一部分", value: "N" }, { label: "说明彼此不合适", value: "T" }, { label: "那是真实的付出", value: "F" }] },
-    { text: "你更常因为什么而感到踏实？", options: [{ label: "一切按计划进行", value: "J" }, { label: "身边有信任的人", value: "F" }, { label: "生活稳定、少变动", value: "S" }, { label: "心里有清晰的方向", value: "N" }] },
-    { text: "你更愿意如何对待自己的欲望？", options: [{ label: "理性审视", value: "T" }, { label: "坦然接纳", value: "F" }, { label: "看是否现实可行", value: "S" }, { label: "看是否能带来新可能", value: "N" }] },
-    { text: "你更常因为什么而愿意分享自己的感受？", options: [{ label: "对方值得信任", value: "F" }, { label: "觉得说出来能理清思路", value: "T" }, { label: "希望被理解", value: "E" }, { label: "觉得这是一种释放", value: "N" }] },
-    { text: "你更愿意如何面对一个两难的选择？", options: [{ label: "分析利弊选最优", value: "T" }, { label: "听从内心更想要的", value: "F" }, { label: "看现实条件允许什么", value: "S" }, { label: "想想哪个有更多可能", value: "N" }] },
-    { text: "你更常因为什么而愿意持续努力？", options: [{ label: "能看到进步", value: "S" }, { label: "相信未来会更好", value: "N" }, { label: "不想让人失望", value: "F" }, { label: "已经定下目标", value: "J" }] },
-    { text: "你更愿意如何看待自己的局限？", options: [{ label: "那是努力的方向", value: "J" }, { label: "那是成长的空间", value: "N" }, { label: "坦然接受它的存在", value: "P" }, { label: "没关系，慢慢来", value: "F" }] },
-    { text: "你更常因为什么而愿意原谅一个人？", options: [{ label: "他确实有难处", value: "F" }, { label: "这件事不值得计较", value: "P" }, { label: "他讲清了道理", value: "T" }, { label: "相信他以后会变", value: "N" }] },
-    { text: "你更愿意如何对待自己的爱好？", options: [{ label: "把它做到专业", value: "S" }, { label: "不断尝试新的", value: "N" }, { label: "当放松和享受", value: "P" }, { label: "和他人一起玩", value: "E" }] },
-    { text: "你更常因为什么而愿意认真倾听？", options: [{ label: "对方说的有具体内容", value: "S" }, { label: "对方情绪需要被接住", value: "F" }, { label: "想弄清事情的来龙去脉", value: "T" }, { label: "想从中学到新东西", value: "N" }] },
-    { text: "你更愿意在什么样的状态下做自己？", options: [{ label: "独处的时候", value: "I" }, { label: "在信任的人面前", value: "F" }, { label: "没人管束的时候", value: "P" }, { label: "有人欣赏的时候", value: "E" }] },
-    { text: "你更常因为什么而改变一个习惯？", options: [{ label: "看到了具体效果", value: "S" }, { label: "觉得这样更合理", value: "T" }, { label: "在意的人提出建议", value: "F" }, { label: "想到了更好的方式", value: "N" }] },
-    { text: "你更愿意如何面对一个你不擅长的事？", options: [{ label: "硬着头皮做", value: "J" }, { label: "找人帮忙", value: "E" }, { label: "想办法绕开", value: "P" }, { label: "先分析它值不值得做", value: "T" }] },
-    { text: "你更常因为什么而对生活充满期待？", options: [{ label: "有明确计划要实现", value: "J" }, { label: "有新鲜事会发生", value: "N" }, { label: "有喜欢的人在身边", value: "F" }, { label: "生活安稳就很满足", value: "S" }] },
-    { text: "你更愿意如何看待一段沉默？", options: [{ label: "安静也是一种陪伴", value: "I" }, { label: "沉默让我不安", value: "E" }, { label: "不说话可能有问题", value: "T" }, { label: "沉默里也有情绪", value: "F" }] },
-    { text: "你更常因为什么而感到温暖？", options: [{ label: "有人记得你的喜好", value: "S" }, { label: "有人理解你的想法", value: "N" }, { label: "有人在你需要时出现", value: "F" }, { label: "事情顺利推进", value: "J" }] },
-    { text: "你更愿意如何对待一次误解？", options: [{ label: "立刻解释清楚", value: "E" }, { label: "找合适时机说明", value: "F" }, { label: "用事实来证明", value: "T" }, { label: "相信时间会解释", value: "I" }] },
-    { text: "你更常因为什么而愿意主动承担风险？", options: [{ label: "算清楚了胜算", value: "T" }, { label: "想试试会怎样", value: "N" }, { label: "有信任的人在身边", value: "F" }, { label: "已经做好了准备", value: "J" }] },
-    { text: "你更愿意如何在一个人面前放松？", options: [{ label: "聊得来、能开玩笑", value: "E" }, { label: "不用说话也不尴尬", value: "I" }, { label: "彼此真诚、有信任", value: "F" }, { label: "有共同的兴趣话题", value: "N" }] },
-    { text: "你更常因为什么而感到有归属感？", options: [{ label: "有一群固定的朋友", value: "E" }, { label: "有可以独处的空间", value: "I" }, { label: "有明确的生活秩序", value: "J" }, { label: "有理解自己的人", value: "F" }] },
-    { text: "你更愿意如何看待一次失败的选择？", options: [{ label: "承认判断有误", value: "T" }, { label: "从中看到新方向", value: "N" }, { label: "那是努力的证明", value: "F" }, { label: "下次选得更稳妥", value: "S" }] },
-    { text: "你更常因为什么而愿意原谅自己？", options: [{ label: "告诉自己人都会犯错", value: "F" }, { label: "分析清楚原因", value: "T" }, { label: "觉得过去了就算了", value: "P" }, { label: "相信下次会更好", value: "N" }] },
-    { text: "你更愿意如何对待他人的期待？", options: [{ label: "尽量不让人失望", value: "F" }, { label: "看是否合理", value: "T" }, { label: "按自己的节奏来", value: "P" }, { label: "当作努力的方向", value: "J" }] },
-    { text: "你更常因为什么而愿意保持耐心？", options: [{ label: "相信会有结果", value: "N" }, { label: "这是必须的过程", value: "S" }, { label: "不想把关系搞僵", value: "F" }, { label: "目标还没完成", value: "J" }] },
-    { text: "你更愿意如何看待身边人的不同选择？", options: [{ label: "尊重每个人", value: "F" }, { label: "不同才有意思", value: "N" }, { label: "看是否讲得通", value: "T" }, { label: "各有各的考虑", value: "S" }] },
-    { text: "你更常因为什么而愿意放下手机？", options: [{ label: "手头有具体的事", value: "S" }, { label: "身边有重要的人", value: "F" }, { label: "想安静思考", value: "I" }, { label: "有新的目标要推进", value: "J" }] },
-    { text: "你更愿意如何对待一段无疾而终的关系？", options: [{ label: "接受并继续生活", value: "P" }, { label: "回忆那些温暖的时刻", value: "F" }, { label: "想清楚问题出在哪", value: "T" }, { label: "相信会有更好的遇见", value: "N" }] },
-    { text: "你更常因为什么而愿意分享自己的资源？", options: [{ label: "对方真的需要", value: "F" }, { label: "觉得这很合理", value: "T" }, { label: "这样做有实际价值", value: "S" }, { label: "相信会带来好的回响", value: "N" }] },
-    { text: "你更愿意如何面对生活中的不确定？", options: [{ label: "尽量做好计划", value: "J" }, { label: "顺其自然，不焦虑", value: "P" }, { label: "相信事情会变好", value: "N" }, { label: "先看最坏的情况", value: "T" }] },
-    { text: "你更常因为什么而感到被理解？", options: [{ label: "对方记得你说过的细节", value: "S" }, { label: "对方懂你的言外之意", value: "N" }, { label: "对方不评判你的感受", value: "F" }, { label: "对方认同你的逻辑", value: "T" }] },
-    { text: "你更愿意如何对待自己的情绪低谷？", options: [{ label: "给自己时间慢慢缓", value: "F" }, { label: "分析它从哪来", value: "T" }, { label: "做点别的转移注意力", value: "P" }, { label: "找朋友聊一聊", value: "E" }] },
-    { text: "你更常因为什么而愿意为一个人付出？", options: [{ label: "他值得我这样做", value: "F" }, { label: "这符合我的原则", value: "T" }, { label: "有来有往很公平", value: "J" }, { label: "喜欢就不计较", value: "N" }] },
-    { text: "你更愿意如何面对一次错误的判断？", options: [{ label: "复盘整个过程", value: "J" }, { label: "分析逻辑漏洞", value: "T" }, { label: "接受自己会犯错", value: "F" }, { label: "当经验积累下来", value: "S" }] },
-    { text: "你更常因为什么而感到生活有意义？", options: [{ label: "目标在逐步实现", value: "J" }, { label: "内心有热爱的事", value: "N" }, { label: "和重要的人在一起", value: "F" }, { label: "每天踏实安稳", value: "S" }] },
-    { text: "你更愿意如何对待一个你不认同的人？", options: [{ label: "保持基本尊重", value: "F" }, { label: "只看事实和逻辑", value: "T" }, { label: "尽量少接触", value: "I" }, { label: "试着找到共性", value: "N" }] },
-    { text: "你更常因为什么而愿意改变方向？", options: [{ label: "现实条件不允许", value: "S" }, { label: "发现了更好的可能", value: "N" }, { label: "原本的方案有问题", value: "T" }, { label: "在意的人需要", value: "F" }] },
-    { text: "你更愿意如何看待自己的天赋？", options: [{ label: "要好好利用它", value: "J" }, { label: "让它自由生长", value: "P" }, { label: "用它帮助别人", value: "F" }, { label: "不断打磨它", value: "S" }] },
-    { text: "你更常因为什么而愿意拒绝一件事？", options: [{ label: "它不符合我的原则", value: "T" }, { label: "它让我心里不舒服", value: "F" }, { label: "它打乱了我的计划", value: "J" }, { label: "它没什么实际意义", value: "S" }] },
-    { text: "你更愿意如何对待别人的建议？", options: [{ label: "有道理就采纳", value: "T" }, { label: "先感受他的用心", value: "F" }, { label: "看是否有实际帮助", value: "S" }, { label: "想想有没有新启发", value: "N" }] },
-    { text: "你更常因为什么而愿意回头看看？", options: [{ label: "想复盘经验", value: "J" }, { label: "想记住那些美好", value: "F" }, { label: "想弄清事情脉络", value: "T" }, { label: "想从中得到启示", value: "N" }] },
-    { text: "你更愿意如何对待一个重要的决定？", options: [{ label: "列出利弊分析", value: "T" }, { label: "听从内心感受", value: "F" }, { label: "参考过往经验", value: "S" }, { label: "想象不同的未来", value: "N" }] },
-    { text: "你更常因为什么而愿意展现真实的自己？", options: [{ label: "对方值得信任", value: "F" }, { label: "没什么好隐藏的", value: "S" }, { label: "觉得这样很自在", value: "P" }, { label: "想被人真正看见", value: "E" }] },
-    { text: "你更愿意如何看待一次意外之喜？", options: [{ label: "生活的小确幸", value: "S" }, { label: "努力的回馈", value: "J" }, { label: "宇宙的温柔", value: "N" }, { label: "值得分享给谁", value: "F" }] },
-    { text: "你更常因为什么而愿意静下心来？", options: [{ label: "需要理清思路", value: "T" }, { label: "需要安抚情绪", value: "F" }, { label: "需要完成计划", value: "J" }, { label: "需要感受当下", value: "S" }] },
-    { text: "你更愿意如何对待那些不理解你的人？", options: [{ label: "不必强求", value: "P" }, { label: "试着解释一次", value: "F" }, { label: "用事实去证明", value: "T" }, { label: "相信时间会说明", value: "N" }] },
-    { text: "你更常因为什么而愿意开始一件事？", options: [{ label: "有清晰的步骤", value: "J" }, { label: "觉得它有趣", value: "N" }, { label: "有人一起做", value: "E" }, { label: "觉得它能带来价值", value: "S" }] },
-    { text: "你更愿意如何对待一次失望？", options: [{ label: "接受现实", value: "S" }, { label: "消化一阵情绪", value: "F" }, { label: "分析失望的原因", value: "T" }, { label: "相信还有别的可能", value: "N" }] },
-    { text: "你更常因为什么而感到被爱？", options: [{ label: "有人为我做具体的事", value: "S" }, { label: "有人懂我的沉默", value: "I" }, { label: "有人愿意陪我", value: "E" }, { label: "有人无条件接纳我", value: "F" }] },
-    { text: "你更愿意如何面对生活中琐碎的事？", options: [{ label: "列清单逐一处理", value: "J" }, { label: "能做就做，不纠结", value: "P" }, { label: "想想哪些真的重要", value: "T" }, { label: "和喜欢的人一起做", value: "F" }] },
-    { text: "你更常因为什么而愿意信任一个人？", options: [{ label: "他从不食言", value: "J" }, { label: "他懂你", value: "F" }, { label: "他做事讲逻辑", value: "T" }, { label: "他见过你的全部", value: "N" }] },
-    { text: "你更愿意如何对待自己的失误？", options: [{ label: "认真复盘改进", value: "J" }, { label: "接纳并放下", value: "F" }, { label: "分析原因教训", value: "T" }, { label: "当作成长的一部分", value: "N" }] },
-    { text: "你更常因为什么而感到有动力？", options: [{ label: "看到具体进展", value: "S" }, { label: "想到未来的可能", value: "N" }, { label: "被人真诚鼓励", value: "F" }, { label: "有清晰的目标", value: "J" }] },
-    { text: "你更愿意如何对待一段新的关系？", options: [{ label: "慢慢观察", value: "I" }, { label: "主动热情一些", value: "E" }, { label: "先看是否合得来", value: "F" }, { label: "先看是否讲得通", value: "T" }] },
-    { text: "你更常因为什么而愿意放下评判？", options: [{ label: "理解了他的处境", value: "F" }, { label: "想通了其中道理", value: "T" }, { label: "觉得无所谓了", value: "P" }, { label: "看到了更大的格局", value: "N" }] },
-    { text: "你更愿意如何度过一段难熬的日子？", options: [{ label: "按计划撑过去", value: "J" }, { label: "找人陪着一起扛", value: "E" }, { label: "相信总会好起来", value: "N" }, { label: "把注意力放在当下", value: "S" }] },
-    { text: "你更常因为什么而愿意开口求助？", options: [{ label: "真的需要帮助", value: "S" }, { label: "对方值得信任", value: "F" }, { label: "自己解决不了", value: "T" }, { label: "想听不同视角", value: "N" }] },
-    { text: "你更愿意如何对待自己内心的冲突？", options: [{ label: "分析根源", value: "T" }, { label: "先接纳情绪", value: "F" }, { label: "放一放再说", value: "P" }, { label: "想象解决后的样子", value: "N" }] },
-    { text: "你更常因为什么而感到人间值得？", options: [{ label: "日常的小美好", value: "S" }, { label: "有热爱的事", value: "N" }, { label: "身边有爱的人", value: "F" }, { label: "生活有秩序感", value: "J" }] },
-    { text: "你更愿意在什么状态下面对一次机会？", options: [{ label: "有充分准备时", value: "J" }, { label: "有靠谱伙伴时", value: "F" }, { label: "看到明确回报时", value: "S" }, { label: "感到兴奋好奇时", value: "N" }] },
-    { text: "你更常因为什么而愿意给别人第二次机会？", options: [{ label: "他态度足够真诚", value: "F" }, { label: "他说明了具体原因", value: "T" }, { label: "他这次有实际改变", value: "S" }, { label: "相信人都会成长", value: "N" }] },
-    { text: "你更愿意如何处理一次意见不合？", options: [{ label: "先听完再说", value: "I" }, { label: "当场把观点摆开", value: "E" }, { label: "先看事实和逻辑", value: "T" }, { label: "先顾大家情绪", value: "F" }] },
-    { text: "你更常因为什么而愿意投入一段长期关系？", options: [{ label: "彼此目标一致", value: "J" }, { label: "对方值得信任", value: "F" }, { label: "有现实的默契", value: "S" }, { label: "有成长的空间", value: "N" }] },
-    { text: "你更愿意如何回应别人对你的期待？", options: [{ label: "尽量做到", value: "J" }, { label: "先看是否合理", value: "T" }, { label: "不想让人失望", value: "F" }, { label: "按自己节奏来", value: "P" }] },
-    { text: "你更常因为什么而感到被看见？", options: [{ label: "有人记得你的付出", value: "F" }, { label: "有人认同你的判断", value: "T" }, { label: "有人注意到你的细节", value: "S" }, { label: "有人读懂了你的想法", value: "N" }] },
-    { text: "你更愿意如何度过一次独处的周末？", options: [{ label: "安排一件想做的事", value: "J" }, { label: "随意放松、走到哪算哪", value: "P" }, { label: "出门走走感受世界", value: "E" }, { label: "整理思绪、沉淀自己", value: "I" }] },
-    { text: "你更常因为什么而愿意原谅一段旧关系？", options: [{ label: "想通了当时的事", value: "T" }, { label: "放下了心里的怨", value: "F" }, { label: "觉得时间已经足够", value: "P" }, { label: "看见彼此都变过", value: "N" }] },
-    { text: "你更愿意如何应对一场没有准备的谈话？", options: [{ label: "先听对方说", value: "I" }, { label: "顺着聊下去", value: "E" }, { label: "先抓住核心问题", value: "T" }, { label: "先感受气氛再开口", value: "F" }] },
-    { text: "你更常因为什么而愿意做一件没有回报的事？", options: [{ label: "它让我心安", value: "F" }, { label: "它有意义", value: "N" }, { label: "它是应该做的", value: "T" }, { label: "顺手就做了", value: "S" }] },
-    { text: "你更愿意如何面对一个反复让你失望的人？", options: [{ label: "再给一次机会", value: "F" }, { label: "划清界限", value: "T" }, { label: "慢慢淡出", value: "I" }, { label: "先看是否有变", value: "N" }] },
-    { text: "你更常因为什么而愿意做一次冒险的决定？", options: [{ label: "对结果有把握", value: "T" }, { label: "内心强烈想试", value: "F" }, { label: "看得到可行路径", value: "S" }, { label: "被可能性吸引", value: "N" }] },
-    { text: "你更愿意如何对待自己的某段黑历史？", options: [{ label: "复盘然后放下", value: "T" }, { label: "允许自己难过", value: "F" }, { label: "当作成长必经", value: "N" }, { label: "尽量不再提起", value: "I" }] },
-    { text: "你更常因为什么而愿意说一句“谢谢”？", options: [{ label: "对方确实帮到了我", value: "S" }, { label: "对方心意很真诚", value: "F" }, { label: "这是基本礼貌", value: "T" }, { label: "想让对方舒服点", value: "E" }] },
-    { text: "你更愿意如何在一次旅行中安排时间？", options: [{ label: "提前定好节奏", value: "J" }, { label: "现场随机调整", value: "P" }, { label: "尽量多体验", value: "E" }, { label: "留足独处时间", value: "I" }] },
-    { text: "你更常因为什么而愿意听一个不熟悉的人讲故事？", options: [{ label: "他讲得具体生动", value: "S" }, { label: "他讲得有思想", value: "N" }, { label: "他讲得真实动人", value: "F" }, { label: "他讲得有条有理", value: "T" }] },
-    { text: "你更愿意如何对待一段需要慢慢培养的信任？", options: [{ label: "用时间验证", value: "S" }, { label: "用心去感受", value: "F" }, { label: "用事实来判断", value: "T" }, { label: "相信会有结果", value: "N" }] },
-    { text: "你更常因为什么而愿意主动道歉？", options: [{ label: "确实是自己错了", value: "T" }, { label: "不想关系变坏", value: "F" }, { label: "想尽快翻篇", value: "P" }, { label: "想给彼此台阶", value: "J" }] },
-    { text: "你更愿意如何面对一次没有达成的目标？", options: [{ label: "复盘找原因", value: "T" }, { label: "难过一阵再继续", value: "F" }, { label: "重新设定新目标", value: "J" }, { label: "相信下次会更好", value: "N" }] },
-    { text: "你更常因为什么而愿意做一次长期承诺？", options: [{ label: "现实条件支持", value: "S" }, { label: "内心真正认同", value: "F" }, { label: "逻辑上想清楚", value: "T" }, { label: "看见未来可能", value: "N" }] },
-    { text: "你更愿意如何对待一次被误解的善意？", options: [{ label: "解释一次就算", value: "T" }, { label: "有点委屈但放下", value: "F" }, { label: "相信时间会澄清", value: "N" }, { label: "下次不再多事", value: "I" }] },
-    { text: "你更常因为什么而愿意在人群中先开口？", options: [{ label: "怕冷场", value: "E" }, { label: "有话想说", value: "T" }, { label: "想让别人舒服", value: "F" }, { label: "看准了时机", value: "S" }] },
-    { text: "你更愿意如何处理一次被打断的计划？", options: [{ label: "立刻补上新方案", value: "J" }, { label: "顺势看看别的可能", value: "P" }, { label: "先找原因", value: "T" }, { label: "先安抚自己情绪", value: "F" }] },
-    { text: "你更常因为什么而愿意留在某个圈子里？", options: [{ label: "大家都很靠谱", value: "J" }, { label: "待着很舒服", value: "F" }, { label: "有实际资源可用", value: "S" }, { label: "能碰撞出新想法", value: "N" }] },
-    { text: "你更愿意如何面对自己的一份不甘心？", options: [{ label: "想办法赢回来", value: "T" }, { label: "承认它，然后放下", value: "F" }, { label: "交给时间消化", value: "P" }, { label: "把它变成新方向", value: "N" }] },
-    { text: "你更常因为什么而愿意和一个人深聊？", options: [{ label: "他让我放松", value: "F" }, { label: "他讲得清楚", value: "T" }, { label: "他有实际经验", value: "S" }, { label: "他总有新视角", value: "N" }] },
-    { text: "你更愿意如何对待一次被拒绝的机会？", options: [{ label: "复盘原因再试", value: "J" }, { label: "难过一阵再放下", value: "F" }, { label: "下次选得更稳", value: "S" }, { label: "相信有更好的安排", value: "N" }] },
-    { text: "你更常因为什么而愿意长时间做一件重复的事？", options: [{ label: "它稳定可靠", value: "S" }, { label: "它有明确目标", value: "J" }, { label: "它让我心安", value: "F" }, { label: "它能引出新东西", value: "N" }] },
-    { text: "你更愿意如何对待一段并不完美的关系？", options: [{ label: "接受它的样子", value: "F" }, { label: "看是否还值得继续", value: "T" }, { label: "尽量经营好它", value: "J" }, { label: "相信还能变得更好", value: "N" }] },
-    { text: "你更常因为什么而愿意在关键时刻站出来？", options: [{ label: "没人做也得有人做", value: "J" }, { label: "看不得局面失控", value: "F" }, { label: "有把握能处理好", value: "T" }, { label: "这是成长的机会", value: "N" }] },
-    { text: "你更愿意如何面对一次被忽略的付出？", options: [{ label: "不再继续付出", value: "T" }, { label: "难受一阵就放下", value: "F" }, { label: "相信对方也许有难处", value: "N" }, { label: "把心力收回自己身上", value: "I" }] },
-    { text: "你更常因为什么而愿意为一个人改变一点自己？", options: [{ label: "他值得我这样", value: "F" }, { label: "这件事确实需要调", value: "T" }, { label: "有利于长期关系", value: "J" }, { label: "看到新的自己", value: "N" }] },
-    { text: "你更愿意如何对待一次意外的失落？", options: [{ label: "给自己时间消化", value: "F" }, { label: "梳理发生了什么", value: "T" }, { label: "继续做该做的事", value: "S" }, { label: "相信它会过去", value: "N" }] },
-    { text: "当你在深夜想起一个久未联系的人，你更常：", options: [{ label: "直接发消息过去", value: "E" }, { label: "翻翻聊天记录就算了", value: "I" }, { label: "想他过得好不好", value: "F" }, { label: "想当初为什么会走散", value: "T" }] },
-    { text: "你更愿意在什么样的时候发朋友圈？", options: [{ label: "开心、有值得分享的事", value: "E" }, { label: "情绪很低落的时候", value: "F" }, { label: "完成了一件重要的事", value: "J" }, { label: "几乎不发，或只发风景", value: "I" }] },
-    { text: "当一个人对你说“我懂你”，你更常：", options: [{ label: "心里一暖，愿意多说一点", value: "F" }, { label: "有点警惕，想他真懂吗", value: "T" }, { label: "笑一笑，不太当真", value: "I" }, { label: "顺势聊下去看看", value: "E" }] },
-    { text: "你更愿意如何面对一个“改不了”的缺点？", options: [{ label: "接受它，和它共处", value: "F" }, { label: "想办法绕开它的影响", value: "T" }, { label: "放着不管，先做别的", value: "P" }, { label: "相信时间会磨掉它", value: "N" }] },
-    { text: "你更常因为什么而觉得一段关系“值了”？", options: [{ label: "一起经历了很多具体的事", value: "S" }, { label: "彼此都变成了更好的人", value: "N" }, { label: "在最难的时候没有走", value: "F" }, { label: "该说清楚的都说清楚了", value: "T" }] },
-    { text: "你更愿意在什么时候选择“不解释”？", options: [{ label: "对方根本不想听", value: "T" }, { label: "解释了会伤到人", value: "F" }, { label: "觉得没必要", value: "I" }, { label: "想看看会怎样", value: "P" }] },
-    { text: "你更常因为什么而愿意重新开始？", options: [{ label: "现实已经不允许继续", value: "S" }, { label: "看见了一个新的方向", value: "N" }, { label: "不想再困在原地", value: "F" }, { label: "想清楚了问题在哪", value: "T" }] },
-    { text: "你更愿意如何对待一个曾经伤害过你的人？", options: [{ label: "保持距离，不再深交", value: "I" }, { label: "表面客气，心里有数", value: "T" }, { label: "试着原谅并放下", value: "F" }, { label: "相信人都会变", value: "N" }] }
-  ];
-
-  const BANKS = { '40': SIMPLE_BASE, '100': NORMAL_BASE, '200': DEEP_BASE };
-
-  const SUBTYPES = {
-    "INTJ": { "O-C": "军师", "O-H": "禁术", "A-C": "黑化", "A-H": "智魄" },
-    "INTP": { "O-C": "淬炼", "O-H": "虚无", "A-C": "求真", "A-H": "星图" },
-    "ENTJ": { "O-C": "王权", "O-H": "恶魔", "A-C": "领导", "A-H": "权杖" },
-    "ENTP": { "O-C": "玄思", "O-H": "革新", "A-C": "诡辩", "A-H": "推演" },
-    "INFJ": { "O-C": "祭司", "O-H": "先知", "A-C": "仙尊", "A-H": "神使" },
-    "INFP": { "O-C": "恶魔", "O-H": "鬼魅", "A-C": "蝶魂", "A-H": "天使" },
-    "ENFJ": { "O-C": "骑士", "O-H": "圣言", "A-C": "圣使", "A-H": "君子" },
-    "ENFP": { "O-C": "灵犀", "O-H": "梦魇", "A-C": "千面", "A-H": "魅魔" },
-    "ISTJ": { "O-C": "缚灵", "O-H": "恒毅", "A-C": "守序", "A-H": "坚盾" },
-    "ISFJ": { "O-C": "奉献", "O-H": "妈系", "A-C": "友伴", "A-H": "慈护" },
-    "ESTJ": { "O-C": "执鞭", "O-H": "律令", "A-C": "撒旦", "A-H": "传承" },
-    "ESFJ": { "O-C": "家主", "O-H": "城垣", "A-C": "基石", "A-H": "爹系" },
-    "ISTP": { "O-C": "巧手", "O-H": "恒毅", "A-C": "匠魂", "A-H": "舞刃" },
-    "ISFP": { "O-C": "柔刃", "O-H": "艺术", "A-C": "流焰", "A-H": "诗心" },
-    "ESTP": { "O-C": "探幽", "O-H": "野性", "A-C": "逐风", "A-H": "游侠" },
-    "ESFP": { "O-C": "演员", "O-H": "幻戏", "A-C": "魅影", "A-H": "绚烂" }
+  const dimensions = {
+    EI:{name:'精力流向',left:'E',right:'I',leftName:'外向偏好',rightName:'内向偏好',desc:['倾向于通过与外界互动获得能量，边交流边形成想法。','倾向于通过独处和内部思考恢复能量，想清楚后再表达。']},
+    SN:{name:'信息获取',left:'S',right:'N',leftName:'实感偏好',rightName:'直觉偏好',desc:['倾向关注具体事实、可观察细节和当下可行的经验。','倾向关注模式、概念联系和未来可能性。']},
+    TF:{name:'决策方式',left:'T',right:'F',leftName:'思考偏好',rightName:'情感偏好',desc:['倾向优先运用逻辑、一致标准和客观影响作判断。','倾向优先考虑个人价值、关系影响和相关者的感受。']},
+    JP:{name:'生活方式',left:'J',right:'P',leftName:'判断偏好',rightName:'感知偏好',desc:['倾向先做计划、追求明确，并享受事情有序完成。','倾向保持开放、灵活应对，并在过程中探索选择。']}
   };
-
-  let currentVersion = '40';
-  let questions = [];
-  let currentIndex = 0;
-  let answers = [];
-  let scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-
-  const quizArea = document.getElementById('quizArea');
-  const resultArea = document.getElementById('resultArea');
-  const questionText = document.getElementById('questionText');
-  const optionsContainer = document.getElementById('optionsContainer');
-  const counter = document.getElementById('counter');
-  const progressFill = document.getElementById('progressFill');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const restartBtn = document.getElementById('restartBtn');
-  
-  const historyToggle = document.getElementById('mainHistoryToggle');
-  const historySection = document.getElementById('mainHistorySection');
-  const historyList = document.getElementById('mainHistoryList');
-  const historyClear = document.getElementById('mainHistoryClear');
-
-  function init() {
-    bindEvents();
-    loadVersion('40');
-    renderHistory();
-  }
-
-  function loadVersion(v) {
-    currentVersion = v;
-    questions = BANKS[v];
-    currentIndex = 0;
-    answers = new Array(questions.length).fill(null);
-    scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-    
-    document.querySelectorAll('.version-tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.version === v);
-    });
-
-    quizArea.classList.remove('hidden');
-    resultArea.classList.add('hidden');
-    renderQuestion();
-  }
-
-  function renderQuestion() {
-    const q = questions[currentIndex];
-    questionText.textContent = q.text;
-    optionsContainer.innerHTML = '';
-    
-    const letters = ['A', 'B', 'C', 'D'];
-    q.options.forEach((opt, index) => {
-      const btn = document.createElement('button');
-      btn.className = 'option-btn';
-      if (answers[currentIndex] === index) btn.classList.add('selected');
-      
-      btn.innerHTML = `<span class="option-letter">${letters[index]}</span><span>${opt.label}</span>`;
-      btn.onclick = () => selectOption(index);
-      optionsContainer.appendChild(btn);
-    });
-
-    counter.textContent = `${currentIndex + 1} / ${questions.length}`;
-    progressFill.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
-    
-    prevBtn.disabled = currentIndex === 0;
-    nextBtn.textContent = currentIndex === questions.length - 1 ? '查看结果' : '下一题';
-  }
-
-  function selectOption(index) {
-    answers[currentIndex] = index;
-    const btns = optionsContainer.querySelectorAll('.option-btn');
-    btns.forEach((btn, i) => {
-      btn.classList.toggle('selected', i === index);
-    });
-  }
-
-  function navigate(dir) {
-    if (dir === 1) {
-      if (answers[currentIndex] === null) {
-        alert("请先选择一个选项");
-        return;
-      }
-      if (currentIndex < questions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        calculateResult();
-      }
-    } else if (dir === -1) {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-  }
-
-  function calculateResult() {
-    scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-    answers.forEach((ansIndex, qIndex) => {
-      if (ansIndex !== null) {
-        const val = questions[qIndex].options[ansIndex].value;
-        if (scores[val] !== undefined) scores[val]++;
-      }
-    });
-
-    const typeE = scores.E >= scores.I ? 'E' : 'I';
-    const typeS = scores.S >= scores.N ? 'S' : 'N';
-    const typeT = scores.T >= scores.F ? 'T' : 'F';
-    const typeJ = scores.J >= scores.P ? 'J' : 'P';
-    const baseType = typeE + typeS + typeT + typeJ;
-
-    const tfTotal = scores.T + scores.F || 1;
-    const jpTotal = scores.J + scores.P || 1;
-    
-    const tfRatio = Math.abs(scores.T - scores.F) / tfTotal;
-    const jpRatio = Math.abs(scores.J - scores.P) / jpTotal;
-
-    const sub1 = tfRatio > 0.4 ? 'O' : 'A';
-    const sub2 = jpRatio > 0.4 ? 'C' : 'H';
-    const subtypeKey = `${sub1}-${sub2}`;
-
-    let subName = "未知";
-    if (SUBTYPES[baseType] && SUBTYPES[baseType][subtypeKey]) {
-      subName = SUBTYPES[baseType][subtypeKey];
-    }
-    const fullTypeName = `${baseType}-${subtypeKey}`;
-
-    renderResult(fullTypeName, subName, baseType);
-  }
-
-  // ============================================================
-  // 渲染结果页面 (万字解析库)
-  // ============================================================
-  function renderResult(fullTypeName, subName, baseType) {
-    quizArea.classList.add('hidden');
-    resultArea.classList.remove('hidden');
-
-    document.getElementById('resultType').textContent = fullTypeName;
-    document.getElementById('resultTitle').textContent = subName;
-    
-    const rarity = (Math.random() * 2 + 0.2).toFixed(1);
-    const errorRate = (Math.random() * 10 + 8).toFixed(1);
-    document.getElementById('resultTagline').textContent = `稀有度：${rarity}% · 误测率：${errorRate}%`;
-
-    const dimsBar = document.getElementById('dimsBar');
-    dimsBar.innerHTML = '';
-    
-    const dimData = [
-      { labelL: 'E', labelR: 'I', valL: scores.E, valR: scores.I },
-      { labelL: 'S', labelR: 'N', valL: scores.S, valR: scores.N },
-      { labelL: 'T', labelR: 'F', valL: scores.T, valR: scores.F },
-      { labelL: 'J', labelR: 'P', valL: scores.J, valR: scores.P }
-    ];
-
-    dimData.forEach(d => {
-      const total = d.valL + d.valR || 1;
-      const pctL = Math.round((d.valL / total) * 100);
-      const pctR = 100 - pctL;
-      
-      const row = document.createElement('div');
-      row.className = 'dim-row';
-      row.innerHTML = `
-        <div class="dim-label">${d.labelL}</div>
-        <div class="dim-track">
-          <div class="dim-fill-left" style="width: ${pctL}%;"></div>
-          <div class="dim-fill-right" style="width: ${pctR}%;"></div>
-        </div>
-        <div class="dim-label">${d.labelR}</div>
-        <div class="dim-pct">${pctL > pctR ? pctL + '%' + d.labelL : pctR + '%' + d.labelR}</div>
-      `;
-      dimsBar.appendChild(row);
-    });
-
-    // 核心万字深度解析 (完全内置)
-    const resultDesc = document.getElementById('resultDesc');
-    
-    const isE = baseType[0] === 'E';
-    const isS = baseType[1] === 'S';
-    const isT = baseType[2] === 'T';
-    const isJ = baseType[3] === 'J';
-    const isO = fullTypeName.includes('-O');
-    const isC = fullTypeName.includes('-C');
-
-    const p_energy = isE 
-      ? "你拥有向外扩张的生命力，人群和互动是你重要的能量源泉。你习惯于在外部世界中寻找答案，通过不断地尝试与碰撞来确认自我的存在。你的热情和主动往往能为你赢来更多的机会，但在喧嚣中，你也偶尔会感到一种难以名状的孤独，因为真正懂你内核的人并不多。你习惯于用欢脱掩饰深沉，但请记得在喧嚣中给自己留出独处的时间，以免过度消耗。"
-      : "你的灵魂深处有一个静谧的宇宙，独处是你恢复元气的必要仪式。你习惯于向内探索，在安静的环境中进行深度的思考，从而获得清晰的自我认知。你并不排斥社交，只是相比于泛泛之交，你更看重有深度、有质量的内在连接。你拥有着极其丰富且细腻的内心世界，这使得你在某些时刻显得有些清冷，但其实这只是你保护自我能量场的一种防御机制。";
-
-    const p_cognition = isS
-      ? "你是一个脚踏实地的人，注重当下与事实。你相信看得见摸得着的东西，对细节有着惊人的敏锐度。你不喜欢虚谈，更愿意把精力放在解决实际问题上。在处理信息时，你倾向于依赖过往的经验和实际的观察，你能够敏锐地感知到周围环境的细微变化，并做出准确的判断。这种务实的态度是你在这个复杂世界中保持稳定的锚点。"
-      : "你拥有丰富的想象力，总是能看见事物背后的深层联系。你不满足于表象，喜欢挖掘隐藏在现象下的本质规律。你的脑海里常常充满了各种奇思妙想，这种对未知的渴望驱使着你不断地去探索新的领域。你思维跳跃，能够迅速将毫不相关的事物联系在一起。对于未来，你总是充满了期待和设想，你更愿意相信一切皆有可能。";
-
-    const p_decision = isT
-      ? "你在做决定时，总是习惯将情感放在一旁，以绝对的理智和逻辑作为判断的依据。你追求客观与公平，认为规则和真相高于一切。在面对冲突时，你倾向于直指问题的核心，哪怕这可能会让周围的人感到有些冷酷，你依然认为这是最有效的方式。你的决策通常是基于充分的数据和严密的推理，这让你在职场中显得非常可靠。但有时，你也要注意说话的方式，适当地展现一些共情力，会让你的人际关系更加顺畅。"
-      : "你的心中总是装着他人，共情力是你与生俱来的天赋。在做决定时，你优先考虑的是他人的感受以及这件事对整体和谐的影响。你内心的柔软让你显得无比温暖，人们喜欢向你倾诉，因为你能在喧嚣中给予他们真正的理解和陪伴。你是一个极具人文关怀的人，你坚信世界上没有什么比人心更重要。你总是能够敏锐地捕捉到空气中微妙的情绪变化，并迅速作出反应。";
-
-    const p_attitude = isJ
-      ? "你是一个掌控感极强的人，喜欢提前规划好一切。你讨厌突发状况，喜欢将生活安排得井井有条，这让你感到安全和踏实。你有很强的执行力和目标导向，往往能按时按质地完成别人交代的任务。你崇尚秩序，认为一切事情都应该按部就班地进行。你对于时间的观念非常强，不喜欢迟到或者不守承诺的人。在工作上，你是那个最值得信赖的执行者。"
-      : "你是一个充满弹性的自由灵魂，讨厌被框死在条条框框里。你擅长随遇而安，面对突发状况总是能灵活地调整策略。你不喜欢做死板的计划，更愿意走一步看一步，享受沿途的风景和意外的惊喜。你拥有着极其开放的心态，认为生活就应该像一场大冒险。你可能会同时开启好几个项目，享受过程多于结果，喜欢保留多种选择权。";
-
-    const p_subO = isO 
-      ? "后缀“O”代表你在面对压力时的自我表达更为直接、强烈。有时会带有较强的自我防御或执着，在压力下容易展现出不太健康的一面。你可能在追求目标时容易变得偏执，不达目的誓不罢休。这种棱角让你在人群中独树一帜，你的人生充满了张力，但也容易因为过度紧绷而让自己陷入内耗。你需要学会接纳世界的不确定性，学会偶尔放过自己。"
-      : "后缀“A”代表你心态更为健康、适应性强。你能更好地调节自我与外界的关系，展现出成熟稳定的特质。你能够在坚持自我的同时，接纳世界的多元与不完美。你擅长在复杂的环境中寻找平衡，在压力下保持情绪的稳定。这种成熟稳重的特质，让你不仅能在复杂的社会中游刃有余，也能给身边的人带来极大的安全感。";
-
-    const p_subC = isC
-      ? "后缀“C”代表你倾向于主导和控制局面。你不喜欢失控的感觉，无论是生活还是工作，你都希望自己能成为那个拍板定音的主导者。你有着强烈的领导气场，喜欢按自己的意愿推进事情。你习惯于发号施令，并为结果负责，但这有时也会让你在不知不觉中强加自己的想法于他人。学会放手和信任，是你成长的必修课。"
-      : "后缀“H”代表你更关注与外界的配合，懂得妥协与顺应。在遇到分歧时，你往往选择退一步海阔天空，你讨厌剧烈的冲突，更愿意用柔软的方式去化解坚冰。你在团队中常常扮演润滑剂的角色，能够敏锐地感知到气氛的变化，并巧妙地化解冲突，维护整体的和谐。但也别忘了，一味的退让有时会模糊你的个人边界，要适时地表达自己的真实需求。";
-
-    const p_work = `在职场与任务中，你通常是那个 ${isJ?'推动进度、要求明确节点':'提供创意、灵活调整方向'} 的人。结合你的亚型组合，你在团队中更倾向于 ${isC?'发号施令或主导核心方向，为团队制定清晰的游戏规则':'协调各方情绪、配合他人完成目标，做那个默默兜底的人'}。当你遇到棘手的问题时，你的“${isO?'O':'A'}”特质意味着你 ${isO?'可能会选择死磕到底，展现出极强的抗压能力，但也容易因为过于追求完美而让周围人感到窒息':'能够较好地自我调节，寻求团队的支持，将压力转化为动力，用更圆滑的方式解决问题'}。`;
-
-    const p_relationship = `在亲密关系中，你习惯用 ${isT?'讲道理、帮对方解决实际问题':'嘘寒问暖、提供极高的情绪价值'} 的方式来表达爱意，这是你熟悉的“爱的方法”。然而，你内心深处的真实需求却往往被你隐藏。你极度渴望 ${isT?'被理解和肯定你的能力，希望对方能跟上你的思维节奏，而不是一味地索取情绪价值':'被坚定地选择和偏爱，希望对方能敏锐地察觉到你的每一次情绪波动，并在你最脆弱的时候接住你'}。在感情的博弈中，你有时会因为太渴望安全感而显得有些控制欲，或者因为太害怕失去而选择逃避。`;
-
-    const p_advice = `关于未来与个人成长，给你最核心的建议是：${isO?'请试着放下对完美的执念和对世界的不信任，学会允许一切发生，接纳自己的不完美。不要总是对外展现出那么强硬的一面，偶尔的示弱并不会削弱你的价值。':'请试着不要过度迎合外界，把关注点收回到自己身上，建立属于你自己的边界。你不需要做所有人的救世主，也不需要通过讨好别人来证明自己的价值。'}${isC?'记住，不是所有事都在你的控制范围内，懂得放手和信任他人，你会获得真正的轻松。试着把权力下放，多倾听团队的声音。':'在保持和谐的尺度下，也要勇敢地表达你自己的真实需求，不要总是委屈自己。适当地展现出你的锋芒，会让别人更加尊重你的底线。'}`;
-
-    resultDesc.innerHTML = `
-      <p>恭喜你完成了本次极其深度的 MBTI 64型人格测试。你的核心基础人格为 <strong>${baseType}</strong>，并发展出了独特的心智亚型 <strong>${fullTypeName}</strong>（被称为“<strong>${subName}</strong>”）。这份报告不仅会解构你展示给世界的面具，更会深度剖析你内心深处的那个真实的自己。</p>
-      
-      <h3>第一部分：核心特质深度解构</h3>
-      <p>${p_energy}</p>
-      <p>${p_cognition}</p>
-      <p>${p_decision}</p>
-      <p>${p_attitude}</p>
-
-      <h3>第二部分：亚型后缀密码（${fullTypeName}）</h3>
-      <p>${p_subO}</p>
-      <p>${p_subC}</p>
-
-      <h3>第三部分：职场与亲密关系剖析</h3>
-      <p><strong>职场与任务：</strong>${p_work}</p>
-      <p><strong>亲密关系：</strong>${p_relationship}</p>
-
-      <h3>第四部分：心理解压与未来成长建议</h3>
-      <p>每个人都是极其复杂的立体结构。MBTI 测试的意义，绝不是将你钉死在标签上，而是帮你认清自己的天赋与盲区，从而走向更完整、更自在的自己。</p>
-      <p>${p_advice}</p>
-      <p>你可能常常觉得疲惫，因为你要维持某种特定的状态；但你也应该庆幸，因为你是如此丰富、立体且迷人。愿你在未来的日子里，既能发挥天赋的光芒，也能温柔地拥抱自己的不完美。</p>
-      
-      <h3>结语</h3>
-      <p>“${subName}”只是你在这个阶段的一个快照。懂自己，是为了更好地成为自己。你是这世界上独一无二的存在。</p>
-      <p style="text-align:right; color:#888; font-size:0.8rem; margin-top:20px;">—— 来自深度心理分析报告</p>
-    `;
-
-    saveHistory(fullTypeName, subName, currentVersion);
-  }
-
-  function saveHistory(type, name, version) {
-    let history = JSON.parse(localStorage.getItem('mbti64_history') || '[]');
-    const now = new Date();
-    const timeStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-    
-    history.unshift({
-      type, name, version, time: timeStr, id: Date.now()
-    });
-    if (history.length > 10) history = history.slice(0, 10);
-    
-    localStorage.setItem('mbti64_history', JSON.stringify(history));
-    renderHistory();
-  }
-
-  function renderHistory() {
-    const history = JSON.parse(localStorage.getItem('mbti64_history') || '[]');
-    if (history.length === 0) {
-      historyList.innerHTML = '<div class="history-empty">暂无历史记录</div>';
-      return;
-    }
-    
-    historyList.innerHTML = '';
-    history.forEach(item => {
-      const div = document.createElement('div');
-      div.className = 'history-item';
-      div.onclick = () => {
-        alert(`重新展示：${item.name} (${item.type})\n完成时间：${item.time}\n版本：${item.version}题版\n\n为了节省空间，详细数据已被清理。`);
-      };
-      div.innerHTML = `
-        <div class="h-type">${item.name} · ${item.type}</div>
-        <div class="h-meta">${item.time} (${item.version}题版)</div>
-      `;
-      historyList.appendChild(div);
-    });
-  }
-
-  function bindEvents() {
-    document.querySelectorAll('.version-tab').forEach(btn => {
-      btn.onclick = () => {
-        if (confirm("切换版本会清除当前答题进度，确定吗？")) {
-          loadVersion(btn.dataset.version);
-        }
-      };
-    });
-
-    prevBtn.onclick = () => navigate(-1);
-    nextBtn.onclick = () => navigate(1);
-
-    restartBtn.onclick = () => {
-      if (confirm("确定要重新测试吗？")) {
-        loadVersion(currentVersion);
-      }
-    };
-
-    historyToggle.onclick = () => {
-      historySection.classList.toggle('hidden');
-    };
-
-    historyClear.onclick = () => {
-      if (confirm("确定要清空所有历史记录吗？")) {
-        localStorage.removeItem('mbti64_history');
-        renderHistory();
-      }
-    };
-  }
-
-  window.addEventListener('DOMContentLoaded', init);
-
+  const names={ISTJ:'务实的组织者',ISFJ:'细致的守护者',INFJ:'有洞察的引路人',INTJ:'独立的策略家',ISTP:'冷静的解题者',ISFP:'敏锐的体验者',INFP:'理想的探索者',INTP:'好奇的分析者',ESTP:'灵活的行动者',ESFP:'热情的体验者',ENFP:'热忱的探索者',ENTP:'机敏的构想者',ESTJ:'高效的推动者',ESFJ:'温暖的协调者',ENFJ:'善于激励的引导者',ENTJ:'果断的组织者'};
+  const intro=document.getElementById('intro'),quiz=document.getElementById('quiz'),result=document.getElementById('result');
+  let index=0,answers=Array(questions.length).fill(null),finalType='';
+  const $=id=>document.getElementById(id);
+  function show(view){[intro,quiz,result].forEach(el=>el.classList.add('hidden'));view.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+  function render(){const q=questions[index],d=dimensions[q.d];$('counter').textContent=`${index+1} / ${questions.length}`;$('progressFill').style.width=`${((index+1)/questions.length)*100}%`;$('dimensionLabel').textContent=d.name;$('questionText').textContent=q.q;$('contextText').textContent=q.c;$('choices').replaceChildren();[q.a,q.b].forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='choice'+(answers[index]===i?' selected':'');b.setAttribute('aria-pressed',String(answers[index]===i));const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+i);const text=document.createElement('span');text.textContent=label;b.append(letter,text);b.addEventListener('click',()=>{answers[index]=i;render();});$('choices').append(b);});$('prevBtn').disabled=index===0;$('nextBtn').disabled=answers[index]===null;$('nextBtn').textContent=index===questions.length-1?'查看结果 →':'下一题 →';}
+  function score(){const tally={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};questions.forEach((q,i)=>{if(answers[i]!==null){const d=dimensions[q.d];tally[answers[i]===0?d.left:d.right]++;}});let type='',uncertain=[];['EI','SN','TF','JP'].forEach(key=>{const d=dimensions[key],delta=tally[d.left]-tally[d.right];if(delta===0){uncertain.push(d.name);const last=questions.map((q,i)=>q.d===key&&answers[i]!==null?i:-1).filter(i=>i>=0).pop();type+=last===undefined?d.left:(answers[last]===0?d.left:d.right);}else type+=delta>0?d.left:d.right;});return {tally,type,uncertain};}
+  function showResult(){const {tally,type,uncertain}=score();finalType=type;$('type').textContent=type;$('typeName').textContent=names[type];$('summary').textContent=uncertain.length?`本次结果呈现 ${type} 的偏好组合；${uncertain.join('、')}维度的回答较均衡，建议结合具体生活情境理解。`:`本次回答呈现 ${type} 的偏好组合。它描述的是你在这些情境中的倾向，不是能力高低，也不限制你未来的选择。`;
+    const axes=$('axes');axes.replaceChildren();['EI','SN','TF','JP'].forEach(key=>{const d=dimensions[key],l=tally[d.left],r=tally[d.right],total=l+r||1,pct=Math.round(l/total*100);const row=document.createElement('div');row.innerHTML=`<div class="axis-head"><span><strong>${d.left}</strong> ${d.leftName} · ${l}</span><span><strong>${d.right}</strong> ${d.rightName} · ${r}</span></div><div class="axis-track" role="img" aria-label="${d.left} ${pct}%，${d.right} ${100-pct}%"><div class="axis-fill" style="width:${pct}%"></div></div>`;axes.append(row);});
+    const report=$('report');report.replaceChildren();const h=document.createElement('h2');h.textContent='你的偏好线索';report.append(h);[['EI',type[0]],['SN',type[1]],['TF',type[2]],['JP',type[3]]].forEach(([key,letter])=>{const d=dimensions[key],p=document.createElement('p'),side=letter===d.left?0:1;p.innerHTML=`<strong>${d.name} · ${letter}</strong>：${d.desc[side]}`;report.append(p);});const h2=document.createElement('h2');h2.textContent='如何使用这份结果';const p=document.createElement('p');p.textContent='看看哪些描述让你感到熟悉，哪些不太符合。可以回想工作、休息和关系中的不同表现；偏好不是固定边界，也没有哪一端更好。';report.append(h2,p);saveHistory(type);renderHistory();show(result);}
+  function getHistory(){try{return JSON.parse(localStorage.getItem('mbti-test-history')||'[]')}catch{return[]}}
+  function saveHistory(type){const history=getHistory();history.unshift({type,date:new Date().toLocaleString('zh-CN',{dateStyle:'medium',timeStyle:'short'})});try{localStorage.setItem('mbti-test-history',JSON.stringify(history.slice(0,8)))}catch{}}
+  function renderHistory(){const el=$('historyList');el.replaceChildren();const history=getHistory();if(!history.length){const p=document.createElement('p');p.className='hint';p.textContent='完成测试后，记录会显示在这里。';el.append(p);return;}history.forEach(item=>{const row=document.createElement('div');row.className='history-item';const strong=document.createElement('strong');strong.textContent=item.type;const date=document.createElement('span');date.textContent=item.date;row.append(strong,date);el.append(row);});}
+  $('startBtn').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);show(quiz);render();});$('prevBtn').addEventListener('click',()=>{if(index>0){index--;render();}});$('nextBtn').addEventListener('click',()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;render();}else showResult();});$('restartBtn').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);show(quiz);render();});$('shareBtn').addEventListener('click',async()=>{const text=`我的知己测试结果是 ${finalType} · ${names[finalType]}`;try{await navigator.clipboard.writeText(text);$('shareBtn').textContent='已复制 ✓';setTimeout(()=>$('shareBtn').textContent='复制结果',1800);}catch{$('shareBtn').textContent=text;}});
+  renderHistory();
 })();
 </script>
 </body>

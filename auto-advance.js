@@ -9,10 +9,9 @@
   autoAdvanceButton.textContent = '选择后自动下一题：关';
 
   const navigation = document.querySelector('.quiz-navigation');
-  const nextButton = document.getElementById('nextBtn');
-  if (!navigation || !nextButton) return;
+  if (!navigation) return;
+  navigation.insertBefore(autoAdvanceButton, document.getElementById('nextBtn'));
 
-  navigation.insertBefore(autoAdvanceButton, nextButton);
   let enabled = false;
   let advanceTimer = null;
 
@@ -27,15 +26,27 @@
     }
   });
 
-  document.getElementById('choices')?.addEventListener('click', event => {
-    const choice = event.target.closest('.answer-option');
+  // Capture before the answer button handler replaces the selected button in the DOM.
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const choice = target?.closest('#choices .answer-option');
     if (!choice || !enabled) return;
+
     if (advanceTimer !== null) window.clearTimeout(advanceTimer);
-    // Let the answer handler update state and re-render the selected option before moving on.
+    const counter = document.getElementById('counter');
+    const oldCounter = counter?.textContent;
     advanceTimer = window.setTimeout(() => {
       advanceTimer = null;
-      if (!enabled || nextButton.disabled) return;
+      if (!enabled) return;
+      const nextButton = document.getElementById('nextBtn');
+      if (!nextButton || nextButton.disabled) return;
       nextButton.click();
-    }, 350);
-  });
+      // Guard against stale cached scripts or interrupted handlers; retry only if the question did not advance.
+      window.requestAnimationFrame(() => {
+        if (!enabled || !counter || counter.textContent !== oldCounter) return;
+        const retryButton = document.getElementById('nextBtn');
+        if (retryButton && !retryButton.disabled) retryButton.click();
+      });
+    }, 120);
+  }, true);
 })();

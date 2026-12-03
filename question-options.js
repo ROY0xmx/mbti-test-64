@@ -23,9 +23,9 @@
     const statement = buttons[0].lastElementChild?.textContent.trim();
     if (!match || !statement) return;
 
-    // Present every generated bank item as one concrete, first-person fact.
-    // Agreement keeps the original -2..2 scoring order and therefore preserves results.
-    questionText.textContent = `在${match[1]}时，我通常会${statement}`;
+    // Keep both the scenario and the specific task from the bank item visible.
+    // Otherwise items sharing the same dimension-specific answer appear identical.
+    questionText.textContent = `在${match[1]}时，我通常会先${match[2]}，具体做法是${statement}`;
     buttons.forEach((button, index) => {
       const label = button.lastElementChild;
       if (label) label.textContent = scale[index];

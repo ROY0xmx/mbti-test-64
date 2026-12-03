@@ -1,7 +1,8 @@
-/* Five-choice answer scale */
+/* Five distinct answer choices */
 .choices.five-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.scale-choice.answer{min-height:112px;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px 8px}
-.scale-choice.answer .letter{width:auto;height:auto;background:none;font-size:1.35rem;font-weight:800;color:var(--purple)}
-.scale-choice.answer .answer-text{font-size:.88rem;line-height:1.35}
-.scale-choice.answer.selected{border-color:var(--purple);background:var(--lav);box-shadow:0 8px 22px rgba(104,87,217,.12)}
-@media(max-width:620px){.choices.five-choices{grid-template-columns:1fr;gap:8px}.scale-choice.answer{min-height:58px;flex-direction:row;justify-content:flex-start;text-align:left;padding:10px 14px}.scale-choice.answer .letter{width:26px;font-size:1.1rem}}
+.five-option{min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.five-option:hover{border-color:var(--purple);transform:translateY(-2px)}
+.five-option[aria-pressed="true"]{border-color:var(--purple);background:var(--lav);box-shadow:0 8px 22px rgba(104,87,217,.12)}
+.five-option-marker{display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--lav);color:var(--purple);font-weight:700}
+.five-option-text{font-size:.88rem;line-height:1.45}
+@media(max-width:720px){.choices.five-choices{grid-template-columns:1fr;gap:8px}.five-option{min-height:58px;flex-direction:row;align-items:center;padding:10px 14px}.five-option-text{font-size:.95rem}}

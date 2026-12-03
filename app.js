@@ -4,17 +4,13 @@
   if (!window.Object || !Object.fromEntries) {
     Object.fromEntries = function (entries) {
       var result = {};
-      entries.forEach(function (entry) {
-        result[entry[0]] = entry[1];
-      });
+      entries.forEach(function (entry) { result[entry[0]] = entry[1]; });
       return result;
     };
   }
 
   if (!window.queueMicrotask) {
-    window.queueMicrotask = function (callback) {
-      window.setTimeout(callback, 0);
-    };
+    window.queueMicrotask = function (callback) { window.setTimeout(callback, 0); };
   }
 
   if (!Element.prototype.replaceChildren) {
@@ -34,22 +30,22 @@
 
   var BANK_DESIGN = {
     EI: {
-      settings: ['参加朋友的生日聚会','加入一个刚成立的兴趣小组','和同事一起推进新项目','在周末安排一段自由时间','独自到陌生城市旅行','参加一场新的社交活动','和家人一起安排假期','认识一个陌生的团队成员'],
+      settings: ['参加朋友的生日聚会','加入一个刚成立的兴趣小组','和同事一起推进新项目','在周末安排一段自由时间','独自到陌生城市旅行','参加一次社区志愿活动','第一次参加邻里聚餐','进入新的学习班级','参加大型主题分享会','加入临时的活动组队','与同事讨论新的合作方式','在陌生场合等待活动开始','和朋友筹备一次聚会','接到需要协作完成的任务','开始一项新的兴趣练习','与熟人约好共度周末','参加一次公开的讨论会','加入线上共同学习小组','在新团队中认识新伙伴','和陌生人一起完成短任务','独自在家度过空闲时段','周末参加户外集体活动','在会议中提出临时想法','接到需要快速联系他人的通知'],
       prompts: ['开始参与眼前的事情','理清自己对这件事的想法','认识并了解周围的人','遇到卡住的地方时找到办法','决定接下来把时间用在哪里'],
-      choices: function () { return [['主动和身边的人聊起来，边交流边行动。',-2],['先找一两个人交换想法，再加入行动。',-1],['先听听大家的意见，也留时间自己整理。',0],['先独自想清楚，再挑合适的时候沟通。',1],['先安静处理自己的部分，之后再决定是否分享。',2]]; }
+      choices: function () { return [['主动和身边的人聊起来，边交流边行动。',-2],['先找一两个人交换想法，再加入行动。',-1],['先听听大家的意见，也留时间自行整理。',0],['先独立观察一会，再选择是否参与。',1],['先安静思考自己的需要，���决定是否主动交流。',2]]; }
     },
     SN: {
-      settings: ['第一次尝试制作一道新菜','挑选一门从未接触过的课程','参观一场陌生主题的展览','接到一项做法不熟悉的任务','听一场关于新领域的讲座','开始规划一次新的旅行','学习使用一件复杂设备','整理一份陌生的信息资料'],
+      settings: ['第一次尝试制作一道新菜','挑选一门从未接触过的课程','参观一场陌生主题的展览','接到一项做法不熟悉的任务','听一场关于新领域的讲座','阅读一份复杂的说明材料','学习一种陌生的手工技能','走进没有去过的博物馆','分析一组尚未整理的数据','规划一条从未走过的路线','观察一件结构复杂的物品','尝试理解一个新兴领域','查看一份带有很多数字的报表','研究一项需要具体步骤的工具','接触一种完全陌生的材料','浏览一份缺少背景的文档','比较几款功能相近的设备','参加以未来趋势为主题的讨论','翻阅一份实验记录','根据现场线索解决问题','接手不熟悉的操作流程','阅读一篇专业性较强的文章'],
       prompts: ['判断从哪里开始最合适','决定哪些信息最值得关注','理解眼前材料的整体内容','看出细节之间有什么联系','考虑这件事还可能发展出什么'],
       choices: function () { return [['先核对眼前的事实、细节和实际限制。',-2],['找一个具体例子，按已知步骤试一试。',-1],['把具体信息和整体方向放在一起考虑。',0],['先寻找线索和可能的联系，再形成判断。',1],['先构想整体趋势与未来可能，再倒推需要什么。',2]]; }
     },
     TF: {
-      settings: ['同事交来的成果需要修改','团队需要从几个方案中作选择','朋友来找你倾诉烦恼','大家一起分配一项共同任务','收到一份不太合心意的反馈','项目需要在期限前作出取舍','家人提出了不同意见','合作伙伴临时改变要求'],
+      settings: ['同事交来的成果需要修改','团队需要从几个方案中作选择','朋友来找你倾诉烦恼','大家一起分配一项共同任务','收到一份不太合心意的反馈','团队成员对分工有不同意见','朋友请你评价一个重要决定','需要在有限预算内选择方案','同事希望你协助处理误会','小组讨论如何分配共同资源','有人提出一个尚未验证的建议','你需要向伙伴解释一项取舍','合作成果没有达到预期','两位重要的人提出相反请求','制定一项会影响多人的规则','家人希望你支持他们的决定','面对需要快速处理的冲突','项目计划需要根据关系调整','有人要求你公开表达评价','需要拒绝一个不合理请求','处理一项涉及公平的争议','评价一位伙伴的长期表现'],
       prompts: ['比较不同做法的利弊','提出一个可执行的解决办法','决定怎样让相关的人参与','说明自己作出判断的依据','在目标和关系之间作出取舍'],
-      choices: function () { return [['先按一致的原则和标准分析问题。',-2],['比较证据、利弊和可能带来的结果。',-1],['列清事实，也确认相关人的实际需要。',0],['先了解每个人的顾虑，再商量可接受的办法。',1],['优先考虑关系与个人价值，再一起确定方向。',2]]; }
+      choices: function () { return [['先按一致的原则和标准分析问题。',-2],['比较证据、利弊和可能带来的结果。',-1],['列清事实，也确认相关人的实际需要。',0],['先关注人的感受，再兼���实际后果。',1],['优先照顾关系和情绪，并寻找能被接受的方式。',2]]; }
     },
     JP: {
-      settings: ['准备一次周末短途旅行','开始一个为期数周的学习计划','一周内出现了好几项待办事项','周六下午突然空出一段时间','原定预约临时取消','临时接到一项新任务','家庭聚会的安排发生变化','出门前计划突然被打乱'],
+      settings: ['准备一次周末短途旅行','开始一个为期数周的学习计划','一周内出现了好几项待办事项','周六下午突然空出一段时间','原定预约临时取消','临时接到一项新任务','家庭聚会的安排发生变化','出门前计划突然被打乱','准备迎接一个行程紧凑的月份','计划完成一项长期个人目标','几个重要任务恰好安排在同一天','临时多出一段可以自由支配的时间','原先确定的活动需要改期','等待一个尚未确定的最终结果','和朋友共同安排一次出游','需要在期限前完成一份成果','一项熟悉的计划出现新选择','日常安排被突发事务打断','要在几个星期内完成多个阶段','一次出行的交通方式临时变化','重要会议的时间尚未最终确认','需要同时照顾工作和休息安排'],
       prompts: ['安排接下来的步骤','决定先做哪一部分','应对过程中出现的新情况','确定需要遵守的时间节点','决定要为变化保留多少空间'],
       choices: function () { return [['把事情拆成步骤，排好时间并逐项完成。',-2],['先排出优先次序，确认关键节点。',-1],['定好基本方向，同时留一个调整空间。',0],['先保留部分弹性，再根据情况安排。',1],['根据新情况灵活决定下一步，不必事先定死。',2]]; }
     }
@@ -68,13 +64,12 @@
   }
 
   function deduplicateBank(bank) {
-    var seen = new Set(), unique = [], duplicates = [];
+    var seen = new Set(), unique = [];
     bank.forEach(function (question) {
       var key = question.d + ':' + normalizeQuestionText(question.q);
-      if (seen.has(key)) duplicates.push(question);
-      else { seen.add(key); unique.push(question); }
+      if (!seen.has(key)) { seen.add(key); unique.push(question); }
     });
-    return { unique: unique, duplicates: duplicates };
+    return unique;
   }
 
   function shuffle(items) {
@@ -102,8 +97,7 @@
         });
       });
     });
-    var deduplicated = deduplicateBank(candidates);
-    var unique = deduplicated.unique;
+    var unique = deduplicateBank(candidates);
     var invalid = unique.filter(function (q) {
       return q.o.length !== 5 || q.o.map(function (option) { return option[1]; }).join(',') !== '-2,-1,0,1,2' || new Set(q.o.map(function (option) { return normalizeQuestionText(option[0]); })).size !== q.o.length;
     });
@@ -162,12 +156,11 @@
     var holder = $('choices');
     while (holder.firstChild) holder.removeChild(holder.firstChild);
     q.o.forEach(function (option, optionIndex) {
-      var label = option[0], score = option[1];
       var button = document.createElement('button');
-      button.type = 'button'; button.className = 'answer-option'; button.dataset.score = String(score);
+      button.type = 'button'; button.className = 'answer-option'; button.dataset.score = String(option[1]);
       button.setAttribute('aria-pressed', String(answers[index] === optionIndex));
       button.innerHTML = '<span class="choice-letter">' + String.fromCharCode(65 + optionIndex) + '</span><span></span>';
-      button.lastElementChild.textContent = label;
+      button.lastElementChild.textContent = option[0];
       button.addEventListener('click', function () { answers[index] = optionIndex; renderQuestion(); });
       holder.appendChild(button);
     });

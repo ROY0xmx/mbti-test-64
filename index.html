@@ -2,110 +2,43 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7fb">
   <meta name="description" content="通过真实生活情境探索你的 MBTI 偏好。">
-  <title>知己 · MBTI 情境测试</title>
-  <style>
-    :root{--ink:#20243a;--muted:#747991;--purple:#6857d9;--purple-dark:#5141bf;--lav:#f0edff;--line:#e8e9f1;--bg:#f6f7fb;--shadow:0 24px 70px rgba(38,35,78,.10)}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 5%,#eeebff 0,transparent 34%),radial-gradient(ellipse at 95% 85%,#e8f4f2 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:36px 18px}
-    button{font:inherit}.shell{max-width:760px;margin:0 auto}.brand{display:flex;align-items:center;gap:11px;margin:0 auto 22px;width:max-content;color:#4f4b77;font-weight:700;letter-spacing:.08em}.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#8274f2,#5544c3);color:#fff;display:grid;place-items:center;box-shadow:0 7px 18px #6857d944;font-size:17px}.card{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--shadow);padding:clamp(24px,6vw,52px);overflow:hidden}.eyebrow{font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);font-weight:750}.intro{text-align:center;padding:18px 0 8px}.intro h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.055em;margin:15px 0 12px}.intro p{max-width:530px;margin:0 auto;color:var(--muted);line-height:1.8}.pill{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 14px;background:#f7f6ff;border:1px solid #e8e4ff;border-radius:99px;color:#6257a7;font-size:.86rem}.dot{width:7px;height:7px;border-radius:50%;background:#48aa8a}.btn{border:0;border-radius:14px;padding:14px 22px;background:var(--purple);color:white;font-weight:700;cursor:pointer;transition:.18s;box-shadow:0 8px 18px #6857d92b}.btn:hover{background:var(--purple-dark);transform:translateY(-1px)}.btn:focus-visible,.choice:focus-visible,.text-btn:focus-visible{outline:3px solid #a69cff;outline-offset:3px}.start-row{margin-top:30px;text-align:center}.hint{font-size:.82rem;color:#9296a9;margin-top:14px}.version-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 24px}.version-tab{border:1px solid var(--line);border-radius:999px;background:#fff;color:#686b80;padding:9px 16px;cursor:pointer;font-size:.9rem}.version-tab.active{background:var(--lav);border-color:#d8d1ff;color:var(--purple);font-weight:700}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;margin-bottom:12px}.counter{font-weight:700;color:#5d5a78}.progress{height:7px;border-radius:8px;background:#eeeff5;overflow:hidden;margin-bottom:34px}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8475f1,#5d4bd0);border-radius:8px;transition:width .3s ease}.q-kicker{color:var(--purple);font-weight:700;font-size:.85rem;margin-bottom:12px}.question{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.55;letter-spacing:-.025em;margin:0 0 10px}.context{color:var(--muted);line-height:1.7;margin:0 0 25px}.choices{display:grid;gap:12px}.choice{width:100%;border:1px solid var(--line);border-radius:16px;background:#fff;padding:17px 18px;text-align:left;display:flex;gap:14px;align-items:flex-start;color:var(--ink);cursor:pointer;transition:.18s;line-height:1.65}.choice:hover{border-color:#b9b0ff;background:#fbfaff;transform:translateY(-1px)}.choice.selected{border-color:var(--purple);background:#f8f6ff;box-shadow:0 0 0 2px #6857d916}.choice .letter{flex:0 0 29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#f1f1f7;color:#73768b;font-size:.82rem;font-weight:800}.choice.selected .letter{background:var(--purple);color:#fff}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:27px}.text-btn{background:transparent;border:0;color:#777b91;padding:12px 4px;cursor:pointer}.text-btn:disabled{opacity:.35;cursor:not-allowed}.nav .btn{min-width:120px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.hidden{display:none!important}.result{text-align:center}.result-icon{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:var(--lav);color:var(--purple);font-size:28px;margin:0 auto 18px}.result h1{font-size:clamp(2.4rem,10vw,4.2rem);letter-spacing:.08em;margin:0;color:#5141bf}.result-name{font-size:1.28rem;font-weight:700;margin:5px 0 8px}.result-note{color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 25px}.axes{display:grid;gap:16px;text-align:left;background:#fafaff;border:1px solid #eeedf7;border-radius:18px;padding:20px;margin:24px 0}.axis-head{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:8px;color:#656981}.axis-head strong{color:var(--ink)}.axis-track{height:8px;background:#e8e8f1;border-radius:9px;overflow:hidden}.axis-fill{height:100%;background:linear-gradient(90deg,#9589f4,#5c4bcf);border-radius:9px;transition:width .5s}.report{text-align:left;line-height:1.85;color:#555a70}.report h2{font-size:1.13rem;color:var(--ink);margin:24px 0 7px}.report p{margin:0 0 8px}.disclaimer{font-size:.82rem;color:#898da0;border-top:1px solid var(--line);padding-top:16px;margin-top:22px;text-align:left;line-height:1.7}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}.secondary{background:#fff;color:var(--purple);border:1px solid #ded9ff;box-shadow:none}.secondary:hover{background:#f8f6ff}.history{margin-top:18px;border-top:1px solid var(--line);padding-top:20px;text-align:left}.history summary{cursor:pointer;color:#777b91;font-size:.9rem}.history-list{padding-top:12px;display:grid;gap:8px}.history-item{padding:10px 12px;background:#fafaff;border-radius:10px;display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:#656981}.history-item strong{color:#5141bf}.footer{text-align:center;color:#a0a3b2;font-size:.78rem;margin:18px 0 0}@media(max-width:540px){body{padding:18px 12px}.card{border-radius:22px;padding:25px 20px}.progress{margin-bottom:26px}.choice{padding:14px}.nav .btn{min-width:105px;padding:13px 15px}.axes{padding:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+  <title>知己 · MBTI 人格探索</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <main class="shell">
-    <div class="brand"><span class="brand-mark">知</span><span>知己 · PERSONALITY</span></div>
-    <section class="card" id="intro" aria-labelledby="introTitle">
-      <div class="intro"><span class="eyebrow">A little closer to yourself</span><h1 id="introTitle">认识你的偏好，<br>从真实情境开始。</h1><p>这不是贴标签的标准答案。请想一想日常里你更自然、更常采用的方式，选择最像自己的那一项。</p><span class="pill"><i class="dot"></i><span id="introCount">40</span> 道情境题 · 约 <span id="introMinutes">7</span> 分钟</span><div class="start-row"><button class="btn" id="startBtn">开始探索 <span aria-hidden="true">→</span></button><div class="hint">答案仅保存在当前浏览器，可随时返回修改</div></div></div>
+    <header class="brand"><span class="brand-mark">知</span><span>知己 <i>PERSONALITY</i></span></header>
+    <section class="card home" id="home">
+      <div class="hero"><span class="eyebrow">A LITTLE CLOSER TO YOURSELF</span><h1>认识你的偏好，<br><em>从真实情境开始。</em></h1><p>没有标准答案。选择日常中更自然、更常采用的方式，探索你的性格偏好。</p></div>
+      <div class="choice-heading"><div><h2>选择测试深度</h2><p>题量越多，解析越完整</p></div><span class="small-lock">⌁ 无需注册 · 本地保存</span></div>
+      <div class="plans" role="radiogroup" aria-label="选择测试题量">
+        <button class="plan" role="radio" aria-checked="false" data-count="40"><span class="plan-top"><span class="plan-name">轻量探索</span><span class="plan-icon">✦</span></span><strong>40 <small>题</small></strong><span class="plan-desc">快速了解四个偏好维度</span><span class="plan-meta"><b>约 5 分钟</b><b>约 1,000 字解析</b></span></button>
+        <button class="plan selected" role="radio" aria-checked="true" data-count="100"><span class="plan-top"><span class="plan-name">深度画像</span><span class="popular">推荐</span></span><strong>100 <small>题</small></strong><span class="plan-desc">更充分地呈现你的选择倾向</span><span class="plan-meta"><b>约 12 分钟</b><b>约 4,000 字解析</b></span></button>
+        <button class="plan" role="radio" aria-checked="false" data-count="200"><span class="plan-top"><span class="plan-name">完整探索</span><span class="plan-icon">✧</span></span><strong>200 <small>题</small></strong><span class="plan-desc">完整答题，获得多角度报告</span><span class="plan-meta"><b>约 25 分钟</b><b>约 8,000 字解析</b></span></button>
+      </div>
+      <div class="start-area"><button class="btn primary" id="startBtn">开始 100 题测试 <span>→</span></button><p>可随时返回修改答案 · 结果仅供自我探索参考</p></div>
+      <details class="history"><summary>查看本机测试记录</summary><div id="historyList" class="history-list"></div></details>
     </section>
-    <section class="card hidden" id="quiz" aria-live="polite">
-      <div class="version-tabs" role="group" aria-label="选择测试题量"><button class="version-tab active" data-version="40">简短版 · 40题</button><button class="version-tab" data-version="100">标准版 · 100题</button><button class="version-tab" data-version="200">深度版 · 200题</button></div>
-      <div class="topline"><span class="eyebrow">情境探索</span><span class="counter" id="counter"></span></div><div class="progress" role="progressbar" aria-label="答题进度"><span id="progressFill"></span></div>
-      <div class="q-kicker" id="dimensionLabel"></div><h1 class="question" id="questionText"></h1><p class="context" id="contextText"></p><div class="choices" id="choices"></div>
-      <div class="nav"><button class="text-btn" id="prevBtn">← 上一题</button><button class="btn" id="nextBtn" disabled>下一题 →</button></div>
+    <section class="card quiz hidden" id="quiz" aria-live="polite">
+      <div class="quiz-head"><button class="back-home" id="exitBtn" aria-label="返回首页">←</button><div class="quiz-progress"><div class="progress-label"><span id="dimensionLabel">情境探索</span><strong id="counter"></strong></div><div class="progress"><span id="progressFill"></span></div></div></div>
+      <div class="question-wrap"><span class="question-number" id="questionNumber"></span><h2 id="questionText"></h2><p id="contextText"></p><div id="choices" class="choices"></div></div>
+      <div class="nav"><button class="text-btn" id="prevBtn">← 上一题</button><button class="btn primary" id="nextBtn" disabled>下一题 <span>→</span></button></div>
     </section>
-    <section class="card hidden" id="result" aria-live="polite">
-      <div class="result"><div class="result-icon">✦</div><span class="eyebrow">你的偏好画像</span><h1 id="type"></h1><div class="result-name" id="typeName"></div><p class="result-note" id="summary"></p></div>
-      <div class="axes" id="axes"></div><div class="report" id="report"></div>
-      <p class="disclaimer">说明：这是用于自我探索的非临床问卷，并非经验证的心理诊断工具。人格会随情境和经历变化，结果仅代表你本次的回答倾向；请把它当作反思起点，而非定论。</p>
-      <div class="result-actions"><button class="btn" id="restartBtn">再测一次</button><button class="btn secondary" id="shareBtn">复制结果</button></div>
-      <details class="history"><summary>本机测试记录</summary><div class="history-list" id="historyList"></div></details>
+    <section class="card result hidden" id="result" aria-live="polite">
+      <div class="result-top"><span class="eyebrow">YOUR PERSONALITY SNAPSHOT</span><span class="result-badge" id="reportBadge"></span></div>
+      <div class="type-line"><div><h1 id="type"></h1><h2 id="typeName"></h2></div><button class="share-btn" id="shareBtn">复制结果</button></div>
+      <p class="result-summary" id="summary"></p><div id="axes" class="axes"></div>
+      <div class="report-heading"><div><span class="eyebrow">A THOUGHTFUL READING</span><h2>你的个性化解析</h2></div><span id="charCount" class="char-count"></span></div>
+      <article id="report" class="report"></article>
+      <p class="disclaimer">重要说明：MBTI 是用于自我探索的偏好框架，不是临床诊断，也不能完整定义一个人。此网页的扩展 64 型为娱乐与反思用途，并非官方 MBTI 类型或经验证的心理量表。结果会受情境和作答状态影响，请勿用于招聘、诊断等重要决策。</p>
+      <div class="result-actions"><button class="btn secondary" id="changePlanBtn">返回首页</button><button class="btn primary" id="retakeBtn">重新测试 ↻</button></div>
+      <details class="history"><summary>本机测试记录</summary><div id="resultHistory" class="history-list"></div></details>
     </section>
-    <p class="footer">了解自己，不是为了被定义，而是为了拥有更多选择。</p>
+    <footer>了解自己，不是为了被定义，而是为了拥有更多选择。</footer>
   </main>
-<script>
-(() => {
-  // 32道互不重复的情境题作为基础题库；100和200题版按维度均衡抽取，避免循环重复题目。
-  const questionPool = [
-    {d:'EI',q:'忙完一周后，你有一个完全自由的晚上。哪种安排更可能让你恢复精神？',c:'想象你不需要考虑他人的期待。',a:'约朋友见面，聊聊近况或一起做点事。',b:'留给自己，安静做喜欢的事、慢慢充电。'},
-    {d:'SN',q:'朋友请你帮忙规划一次周末短途旅行，你通常先做什么？',c:'从刚开始构思行程的那一刻想起。',a:'先查交通、营业时间和实际可行的路线。',b:'先想这趟旅行能带来什么特别体验或意外发现。'},
-    {d:'TF',q:'团队有两个都可行的方案，但其中一个会让少数成员比较辛苦。你会先考虑什么？',c:'假设两种方案都能达成目标。',a:'比较效率、规则和整体结果，再决定取舍。',b:'了解每个人受到的影响，寻找更照顾人的做法。'},
-    {d:'JP',q:'周末约好和朋友见面，对方临时说想改地点。你更自然的反应是？',c:'事情不紧急，也没有额外损失。',a:'希望先确定新地点和时间，方便安排后续。',b:'觉得可以边走边看，换个地方也许更有趣。'},
-    {d:'EI',q:'参加一个大多数人都不认识的聚会时，你通常会？',c:'没有特别熟悉的人带着你。',a:'主动和几个人打招呼，靠交流慢慢融入。',b:'先观察环境，找到感兴趣的话题或熟悉的人再聊。'},
-    {d:'SN',q:'学习一款新的软件时，哪种方式更适合你？',c:'假设两种方式花费的时间差不多。',a:'跟着清楚的步骤做一遍，先掌握常用功能。',b:'先理解它的整体逻辑，再探索不同功能之间的联系。'},
-    {d:'TF',q:'朋友做了一个你认为不太明智的决定，并来问你的看法。你会先？',c:'你希望给出真诚而有帮助的回应。',a:'指出关键风险和推理问题，帮助对方看清后果。',b:'确认对方的感受和在意之处，再一起讨论选择。'},
-    {d:'JP',q:'开始一个有两周期限的个人项目时，你会更倾向于？',c:'项目目标清楚，但具体过程由你决定。',a:'先拆解任务、设定几个阶段目标并安排时间。',b:'先动手做起来，过程中根据发现调整方向。'},
-    {d:'EI',q:'遇到一个让你兴奋的新想法，你更可能怎么处理？',c:'想法还不成熟也没关系。',a:'找人聊一聊，在交流中逐步整理和扩展。',b:'先自己琢磨一阵，形成初步想法后再分享。'},
-    {d:'SN',q:'朋友讲述一段最近的经历时，你更容易注意到？',c:'两方面都可能吸引你，选更自然的一种。',a:'具体发生了什么、哪些细节值得记住。',b:'这件事背后的意义，以及它可能预示什么。'},
-    {d:'TF',q:'小组讨论陷入僵局，大家都觉得自己的方案更好。你通常会？',c:'你希望事情继续推进，同时尊重参与者。',a:'把争议拆成标准和证据，找出更合理的方案。',b:'先让每个人的顾虑被听见，再寻找都能接受的方向。'},
-    {d:'JP',q:'出门旅行时，你更喜欢哪种节奏？',c:'假设目的地和同行伙伴都一样。',a:'提前安排主要行程，留出一些弹性时间。',b:'只确定必要事项，其余看当天兴趣和状态。'},
-    {d:'EI',q:'连续几天都在和人密集协作之后，你通常会？',c:'想想恢复状态时最需要什么。',a:'再约人聊聊或做些有互动感的活动。',b:'减少社交安排，独自安静一段时间。'},
-    {d:'SN',q:'接手一个你不熟悉的问题时，你的第一步更可能是？',c:'比如要解决一个之前没遇到过的工作难题。',a:'找类似案例和可靠资料，弄清具体条件。',b:'先想可能的模式和新路径，再验证哪些可行。'},
-    {d:'TF',q:'评价一项工作成果时，哪种反馈标准对你更重要？',c:'这项成果已经基本达到要求。',a:'标准是否一致、结果是否准确有效。',b:'合作过程是否让人感到被尊重和支持。'},
-    {d:'JP',q:'日常待办事项堆在一起时，你更自然的做法是？',c:'没有明确的外部要求你必须怎样做。',a:'列出优先级，逐项完成并划掉。',b:'先从当下最有动力或最紧急的事情开始。'},
-    {d:'EI',q:'在会议上想到一个还不完整的点子，你通常会？',c:'讨论气氛友好，提出不同意见没有压力。',a:'先说出来，听听大家的反应再完善。',b:'先在心里理清楚，等组织好表达后再发言。'},
-    {d:'SN',q:'回忆一次印象深刻的活动，你更容易想起？',c:'想想记忆最先浮现的内容。',a:'当时的场景、对话和具体发生的事情。',b:'整体氛围、个人感受以及它对你的意义。'},
-    {d:'TF',q:'制定一项会影响整个团队的新规则时，你认为首先要？',c:'规则需要长期执行且会影响不同的人。',a:'确保规则清楚、一致，能有效解决问题。',b:'听取受影响者的需要，减少不必要的压力。'},
-    {d:'JP',q:'一个任务的截止日期还很远，你通常？',c:'任务重要，但中途没有检查节点。',a:'尽早做出计划，按阶段推进以保持安心。',b:'先处理眼前更紧迫的事，灵活把握进度。'},
-    {d:'EI',q:'想要庆祝一件值得开心的事时，你更偏好？',c:'这件事对你很重要，时间安排也允许。',a:'找一群朋友分享喜悦，热闹庆祝。',b:'和少数亲近的人相处，或自己好好享受。'},
-    {d:'SN',q:'购买一件需要长期使用的物品时，你更关注？',c:'假设预算和基本需求都已满足。',a:'耐用程度、实际功能和已有用户的具体体验。',b:'设计理念、未来用途以及它是否带来新的可能。'},
-    {d:'TF',q:'同事犯了一个影响项目的小错误，你会更倾向于？',c:'错误可以补救，但需要避免再次发生。',a:'直接说清楚影响和改进办法，保证标准一致。',b:'先私下了解情况，选择对方容易接受的方式沟通。'},
-    {d:'JP',q:'临近下班时收到一个新的临时任务，你会？',c:'任务没有紧急到必须立即完成。',a:'先评估影响，再调整现有安排和时间表。',b:'先着手处理，看看进展后再决定接下来怎么排。'},
-    {d:'EI',q:'遇到一个让你困扰的问题时，你通常更先？',c:'问题没有必须立刻解决。',a:'找信任的人说说，通过讨论厘清思路。',b:'自己安静想一想，确认真实在意的是什么。'},
-    {d:'SN',q:'读一本非虚构类的书时，你更容易被什么吸引？',c:'选择你最愿意花时间继续读的内容。',a:'具体案例、实用方法和可以验证的事实。',b:'新观点、隐藏联系和对未来的启发。'},
-    {d:'TF',q:'两位朋友发生争执，都希望你评理。你会先做什么？',c:'你想帮助他们解决问题，而不是简单选边。',a:'梳理事情经过和各自的责任，判断哪里更合理。',b:'分别了解双方的感受和需求，帮助他们重新沟通。'},
-    {d:'JP',q:'某个周末突然空出半天时间，你更喜欢？',c:'没有必须完成的安排。',a:'安排一件期待已久的事，让时间过得充实。',b:'不预先设定计划，当天看心情决定做什么。'},
-    {d:'EI',q:'在一个熟悉的小组里合作时，你更常通过什么贡献？',c:'小组成员相互尊重，任务也适合协作。',a:'主动协调讨论、推动大家交换信息。',b:'独立思考后带来准备好的观点或成果。'},
-    {d:'SN',q:'朋友向你介绍一个新概念时，你会更希望他？',c:'你对这个概念还不熟悉。',a:'给出清晰定义和具体例子，说明怎么应用。',b:'先讲它和其他想法的联系，以及可能带来的变化。'},
-    {d:'TF',q:'做一个影响个人生活的重要选择时，你更依赖？',c:'两个选项都现实可行，也没有明显对错。',a:'比较利弊、长期结果和是否符合客观标准。',b:'辨认自己的价值和感受，以及选择对重要之人的影响。'},
-    {d:'JP',q:'完成一项大任务后，你更喜欢？',c:'任务结束后不需要立刻接下一个项目。',a:'复盘结果、收好材料，再安心开始下一件事。',b:'先享受完成的感觉，之后再决定下一步。'}
-  ];
-  const dimensions={EI:{name:'精力流向',left:'E',right:'I',leftName:'外向偏好',rightName:'内向偏好',desc:['倾向于通过与外界互动获得能量，边交流边形成想法。','倾向于通过独处和内部思考恢复能量，想清楚后再表达。']},SN:{name:'信息获取',left:'S',right:'N',leftName:'实感偏好',rightName:'直觉偏好',desc:['倾向关注具体事实、可观察细节和当下可行的经验。','倾向关注模式、概念联系和未来可能性。']},TF:{name:'决策方式',left:'T',right:'F',leftName:'思考偏好',rightName:'情感偏好',desc:['倾向优先运用逻辑、一致标准和客观影响作判断。','倾向优先考虑个人价值、关系影响和相关者的感受。']},JP:{name:'生活方式',left:'J',right:'P',leftName:'判断偏好',rightName:'感知偏好',desc:['倾向先做计划、追求明确，并享受事情有序完成。','倾向保持开放、灵活应对，并在过程中探索选择。']}};
-  const names={ISTJ:'务实的组织者',ISFJ:'细致的守护者',INFJ:'有洞察的引路人',INTJ:'独立的策略家',ISTP:'冷静的解题者',ISFP:'敏锐的体验者',INFP:'理想的探索者',INTP:'好奇的分析者',ESTP:'灵活的行动者',ESFP:'热情的体验者',ENFP:'热忱的探索者',ENTP:'机敏的构想者',ESTJ:'高效的推动者',ESFJ:'温暖的协调者',ENFJ:'善于激励的引导者',ENTJ:'果断的组织者'};
-  const versions={40:40,100:100,200:200};
-  let currentVersion=40,questions=[],index=0,answers=[],finalType='';
-  const intro=document.getElementById('intro'),quiz=document.getElementById('quiz'),result=document.getElementById('result');
-  const $=id=>document.getElementById(id);
-  function show(view){[intro,quiz,result].forEach(el=>el.classList.add('hidden'));view.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-  // 题量不足题目池时，用问题情境的平衡组合扩充为独立题目；改写文字，避免将相同题目原样循环使用。
-  function buildBank(count){
-    if(count<=questionPool.length){return questionPool.slice(0,count);}
-    const bank=questionPool.slice();
-    const templates={
-      EI:[['安排一次小型聚会时，你会更自然地？','活动由你发起，参与者也都熟悉。','边邀请边交流，现场一起决定细节。','先独自想好安排，再邀请合适的人。'],['工作中遇到需要快速讨论的问题，你偏向？','时间允许你选择协作方式。','找同事即时讨论，边说边厘清方案。','先整理自己的思路，再带着重点沟通。'],['参加兴趣活动时，你更容易享受？','这是你有兴趣、但不必长期参加的活动。','认识新伙伴并和大家一起参与。','专注体验活动本身，和少数人深入交流。'],['有一段空闲时间想发展兴趣，你会？','没有外部要求，也不需要马上决定。','约人一起尝试，互动让你更有动力。','先自己探索，熟悉之后再考虑和人分享。']],
-      SN:[['重新布置房间时，你会先考虑？','预算、面积和基本家具已经确定。','尺寸、收纳、材质等实际细节。','整体氛围、设计概念和空间的新用途。'],['接到一项新工作时，你更先想了解？','目标已确定，你需要决定从哪里开始。','具体要求、已有流程和可参考的实例。','背后的目标、未来影响和可探索的方向。'],['向别人解释一件复杂的事，你通常会？','对方愿意听，也有一定背景知识。','用具体例子和清楚步骤说明。','先讲整体框架和各部分之间的联系。'],['参观一个陌生的地方，你会留意？','你有时间慢慢观察周围。','建筑细节、当地生活和实际信息。','地方的故事、文化象征和潜在变化。']],
-      TF:[['团队需要在两个方案间做选择，你首先会？','方案各有优点，也都能完成任务。','比较证据、效率和执行结果。','权衡对成员的影响，听取各方在意之处。'],['收到一份需要改进的作品，你会先反馈？','对方明确希望得到建设性的意见。','指出可验证的问题和具体修改点。','先肯定投入，再用对方能接受的方式讨论改进。'],['制定共同使用的资源分配规则时，你更在意？','资源有限，规则需要向所有人解释。','分配标准清晰一致、依据充分。','理解每个人的处境，让结果兼顾实际需要。'],['朋友因决定失误而自责时，你会先？','对方主动向你寻求支持。','帮助分析哪里判断失准，以及如何补救。','让对方知道失误不定义其价值，再一起面对。']],
-      JP:[['开始一项没有严格期限的爱好计划时，你更可能？','这件事完全由你自己安排。','设定进度和阶段目标，享受逐步完成。','保持轻松开放，依据兴趣调整投入。'],['旅行当天遇到天气变化，你会更自然地？','原定的部分活动无法进行。','重新排出替代安排，尽量维持行程节奏。','临场看看附近有什么，接受新的可能。'],['你更喜欢如何处理日常采购？','商品种类多，时间不算紧。','先列清单，按需要一次买齐。','到现场再比较，发现合适的也可以调整。'],['面对一个长期目标，你更容易靠什么保持动力？','目标对你重要，但过程可能需要变化。','确定步骤和检查节点，看到进展。','让兴趣持续带动，保留改变路径的空间。']]
-    };
-    const byDimension=Object.fromEntries(Object.keys(dimensions).map(key=>[key,questionPool.filter(q=>q.d===key)]));
-    const dimensionKeys=['EI','SN','TF','JP']; let cursor=0,round=1;
-    while(bank.length<count){
-      const d=dimensionKeys[cursor%dimensionKeys.length],templatesForDimension=templates[d],template=templatesForDimension[(round-1)%templatesForDimension.length],base=byDimension[d][(round-1)%byDimension[d].length];
-      const variation=round<=templatesForDimension.length?template:[`情境练习 ${round}：${template[0]}`,template[1],template[2],template[3]];
-      bank.push({d,q:variation[0],c:variation[1],a:variation[2],b:variation[3]});
-      cursor++;if(cursor%dimensionKeys.length===0)round++;
-    }
-    // 确保四个维度题量一致，顺序交错，减小连续同一维度导致的作答惯性。
-    return bank.slice(0,count);
-  }
-  function selectVersion(version){currentVersion=Number(version);questions=buildBank(currentVersion);index=0;answers=Array(questions.length).fill(null);document.querySelectorAll('.version-tab').forEach(button=>button.classList.toggle('active',Number(button.dataset.version)===currentVersion));$('introCount').textContent=currentVersion;$('introMinutes').textContent=Math.ceil(currentVersion/6);render();}
-  function render(){const q=questions[index],d=dimensions[q.d];$('counter').textContent=`${index+1} / ${questions.length}`;$('progressFill').style.width=`${((index+1)/questions.length)*100}%`;$('dimensionLabel').textContent=d.name;$('questionText').textContent=q.q;$('contextText').textContent=q.c;$('choices').replaceChildren();[q.a,q.b].forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='choice'+(answers[index]===i?' selected':'');b.setAttribute('aria-pressed',String(answers[index]===i));const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+i);const text=document.createElement('span');text.textContent=label;b.append(letter,text);b.addEventListener('click',()=>{answers[index]=i;render();});$('choices').append(b);});$('prevBtn').disabled=index===0;$('nextBtn').disabled=answers[index]===null;$('nextBtn').textContent=index===questions.length-1?'查看结果 →':'下一题 →';}
-  function score(){const tally={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};questions.forEach((q,i)=>{if(answers[i]!==null){const d=dimensions[q.d];tally[answers[i]===0?d.left:d.right]++;}});let type='',uncertain=[];['EI','SN','TF','JP'].forEach(key=>{const d=dimensions[key],delta=tally[d.left]-tally[d.right];if(delta===0){uncertain.push(d.name);const last=questions.map((q,i)=>q.d===key&&answers[i]!==null?i:-1).filter(i=>i>=0).pop();type+=last===undefined?d.left:(answers[last]===0?d.left:d.right);}else type+=delta>0?d.left:d.right;});return{tally,type,uncertain};}
-  function showResult(){const{tally,type,uncertain}=score();finalType=type;$('type').textContent=type;$('typeName').textContent=names[type];$('summary').textContent=uncertain.length?`本次结果呈现 ${type} 的偏好组合；${uncertain.join('、')}维度的回答较均衡，建议结合具体生活情境理解。`:`本次回答呈现 ${type} 的偏好组合。它描述的是你在这些情境中的倾向，不是能力高低，也不限制你未来的选择。`;const axes=$('axes');axes.replaceChildren();['EI','SN','TF','JP'].forEach(key=>{const d=dimensions[key],l=tally[d.left],r=tally[d.right],total=l+r||1,pct=Math.round(l/total*100);const row=document.createElement('div');row.innerHTML=`<div class="axis-head"><span><strong>${d.left}</strong> ${d.leftName} · ${l}</span><span><strong>${d.right}</strong> ${d.rightName} · ${r}</span></div><div class="axis-track" role="img" aria-label="${d.left} ${pct}%，${d.right} ${100-pct}%"><div class="axis-fill" style="width:${pct}%"></div></div>`;axes.append(row);});const report=$('report');report.replaceChildren();const h=document.createElement('h2');h.textContent='你的偏好线索';report.append(h);[['EI',type[0]],['SN',type[1]],['TF',type[2]],['JP',type[3]]].forEach(([key,letter])=>{const d=dimensions[key],p=document.createElement('p'),side=letter===d.left?0:1;p.innerHTML=`<strong>${d.name} · ${letter}</strong>：${d.desc[side]}`;report.append(p);});const h2=document.createElement('h2');h2.textContent='如何使用这份结果';const p=document.createElement('p');p.textContent='看看哪些描述让你感到熟悉，哪些不太符合。可以回想工作、休息和关系中的不同表现；偏好不是固定边界，也没有哪一端更好。';report.append(h2,p);saveHistory(type);renderHistory();show(result);}
-  function getHistory(){try{return JSON.parse(localStorage.getItem('mbti-test-history')||'[]')}catch{return[]}}function saveHistory(type){const history=getHistory();history.unshift({type,version:currentVersion,date:new Date().toLocaleString('zh-CN',{dateStyle:'medium',timeStyle:'short'})});try{localStorage.setItem('mbti-test-history',JSON.stringify(history.slice(0,8)))}catch{}}
-  function renderHistory(){const el=$('historyList');el.replaceChildren();const history=getHistory();if(!history.length){const p=document.createElement('p');p.className='hint';p.textContent='完成测试后，记录会显示在这里。';el.append(p);return;}history.forEach(item=>{const row=document.createElement('div');row.className='history-item';const strong=document.createElement('strong');strong.textContent=`${item.type} · ${item.version||40}题`;const date=document.createElement('span');date.textContent=item.date;row.append(strong,date);el.append(row);});}
-  document.querySelectorAll('.version-tab').forEach(button=>button.addEventListener('click',()=>{if(Number(button.dataset.version)!==currentVersion)selectVersion(button.dataset.version);}));$('startBtn').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);show(quiz);render();});$('prevBtn').addEventListener('click',()=>{if(index>0){index--;render();}});$('nextBtn').addEventListener('click',()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;render();}else showResult();});$('restartBtn').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);show(quiz);render();});$('shareBtn').addEventListener('click',async()=>{const text=`我的知己测试结果是 ${finalType} · ${names[finalType]}`;try{await navigator.clipboard.writeText(text);$('shareBtn').textContent='已复制 ✓';setTimeout(()=>$('shareBtn').textContent='复制结果',1800);}catch{$('shareBtn').textContent=text;}});selectVersion(40);renderHistory();
-})();
-</script>
 </body>
 </html>

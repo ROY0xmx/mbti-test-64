@@ -7,17 +7,7 @@
   <meta name="description" content="通过真实生活情境探索你的 MBTI 偏好。">
   <title>知己 · MBTI 人格探索</title>
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-    .scale-choice{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
-    .scale-choice:hover{border-color:var(--purple);transform:translateY(-2px)}
-    .scale-choice[aria-pressed="true"]{border-color:var(--purple);background:var(--lav);color:var(--purple-dark)}
-    .scale-choice .scale-mark{font-size:1.15rem;font-weight:700;line-height:1}
-    .scale-choice .scale-label{font-size:.88rem;line-height:1.35}
-    @media(max-width:620px){.choices{grid-template-columns:1fr;gap:8px}.scale-choice{min-height:54px;flex-direction:row;justify-content:flex-start;text-align:left;padding:10px 14px}.scale-choice .scale-mark{width:24px;text-align:center}}
-  </style>
   <script src="app.js" defer></script>
-  <script src="five-choice.js" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -35,7 +25,7 @@
     </section>
     <section class="card quiz hidden" id="quiz" aria-live="polite">
       <div class="quiz-head"><button class="back-home" id="exitBtn" aria-label="返回首页">←</button><div class="quiz-progress"><div class="progress-label"><span id="dimensionLabel">情境探索</span><strong id="counter"></strong></div><div class="progress"><span id="progressFill"></span></div></div></div>
-      <div class="question-wrap"><span class="question-number" id="questionNumber"></span><h2 id="questionText"></h2><p id="contextText"></p><div id="choices" class="choices"></div></div>
+      <div class="question-wrap"><span class="question-number" id="questionNumber"></span><h2 id="questionText"></h2><p id="contextText"></p><div id="choices" class="choices five-choices"></div></div>
       <div class="nav"><button class="text-btn" id="prevBtn">← 上一题</button><button class="btn primary" id="nextBtn" disabled>下一题 <span>→</span></button></div>
     </section>
     <section class="card result hidden" id="result" aria-live="polite">

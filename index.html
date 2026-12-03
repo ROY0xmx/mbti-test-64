@@ -4,23 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f3">
-  <meta name="description" content="用真实生活情境探索你的 MBTI 偏好。">
-  <title>知己 · MBTI 性格探索</title>
+  <meta name="description" content="64 人格测试：通过 40、100 或 200 道真实生活情境题，探索你的性格偏好，并获得约 1000、4000 或 8000 字的个性化解析。">
+  <meta property="og:title" content="64 人格测试">
+  <meta property="og:description" content="用生活情境探索 64 种个性画像。支持 40、100、200 题测试与本机历史记录。">
+  <meta property="og:type" content="website">
+  <title>64 人格测试</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="site-enhancements.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <main class="app-shell">
-    <header class="topbar"><a class="brand" href="#home" aria-label="知己首页"><span class="brand-mark">知</span><span class="brand-name">知己 <small>PERSONALITY</small></span></a><span class="privacy-note"><i></i>答案仅保存在本机</span></header>
+    <header class="topbar"><a class="brand" href="#home" aria-label="64 人格测试首页"><span class="brand-mark">64</span><span class="brand-name">64 人格测试 <small>PERSONALITY</small></span></a><span class="privacy-note"><i></i>答案仅保存在本机</span></header>
     <section class="panel home-panel" id="home">
-      <div class="hero-copy"><span class="overline"><i></i> A LITTLE CLOSER TO YOURSELF</span><h1>了解自己的方式，<br><em>从日常选择开始。</em></h1><p>想象真实生活中的自己会怎么做。没有对错，也不必迎合期待，选最自然的那个答案。</p></div>
+      <div class="hero-copy"><span class="overline"><i></i> A LITTLE CLOSER TO YOURSELF</span><h1>了解自己的方式，<br><em>从日常选择开始。</em></h1><p>想象真实生活中的自己会怎么做。没有对错，也不必迎合期待，选最自然的那个答案。探索由 16 种基础偏好与两项倾向强度组合而成的 64 种个性画像。</p></div>
       <div class="section-rule"><span>选择测试长度</span><span>题目越多，解析越完整</span></div>
       <div class="plans" role="radiogroup" aria-label="选择测试题量">
-        <button class="plan" role="radio" aria-checked="false" data-count="40"><span class="plan-label">快速探索</span><strong>40 <small>题</small></strong><span class="plan-detail">约 5 分钟 · 四个偏好维度</span></button>
-        <button class="plan is-selected" role="radio" aria-checked="true" data-count="100"><span class="plan-label">深入了解 <b>推荐</b></span><strong>100 <small>题</small></strong><span class="plan-detail">约 12 分钟 · 个性化完整解析</span></button>
-        <button class="plan" role="radio" aria-checked="false" data-count="200"><span class="plan-label">完整画像</span><strong>200 <small>题</small></strong><span class="plan-detail">约 25 分钟 · 多角度深度解析</span></button>
+        <button class="plan" role="radio" aria-checked="false" data-count="40"><span class="plan-label">快速探索</span><strong>40 <small>题</small></strong><span class="plan-detail">约 5 分钟 · 约 1000 字解析</span></button>
+        <button class="plan is-selected" role="radio" aria-checked="true" data-count="100"><span class="plan-label">深入了解 <b>推荐</b></span><strong>100 <small>题</small></strong><span class="plan-detail">约 12 分钟 · 约 4000 字解析</span></button>
+        <button class="plan" role="radio" aria-checked="false" data-count="200"><span class="plan-label">完整画像</span><strong>200 <small>题</small></strong><span class="plan-detail">约 25 分钟 · 约 8000 字解析</span></button>
       </div>
       <button class="button primary start-button" id="startBtn">开始 100 题探索 <span>→</span></button>
       <p class="fine-print">可随时返回修改答案 · 结果仅用于自我探索，不是临床诊断</p>
@@ -39,7 +43,7 @@
       <div class="section-rule"><span>你的偏好分布</span><span>反映本次回答中的相对倾向</span></div><div class="axes" id="axes"></div>
       <div class="report-heading"><div><span class="overline"><i></i> A THOUGHTFUL READING</span><h2>你的个性化解析</h2></div><span class="report-length" id="charCount"></span></div>
       <article class="report" id="report"></article>
-      <p class="disclaimer">重要说明：MBTI 是用于自我探索的偏好框架，不是临床诊断，也不能完整定义一个人。此结果取决于本次情境与回答，仅供反思参考，不适用于招聘、诊断等重要决策。</p>
+      <p class="disclaimer">重要说明：本测试为自我探索与反思工具，不是临床诊断，也不能完整定义一个人。此结果取决于本次情境与回答，仅供参考，不适用于招聘、诊断等重要决策。</p>
       <div class="result-actions"><button class="button outline" id="changePlanBtn">返回首页</button><button class="button primary" id="retakeBtn">重新测试 <span>↻</span></button></div>
       <details class="history"><summary>本机测试记录</summary><div id="resultHistory" class="history-list"></div></details>
     </section>

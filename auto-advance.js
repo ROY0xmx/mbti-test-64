@@ -1,6 +1,52 @@
 (function () {
   'use strict';
 
+  /* Convert the question bank and all current/future page copy to Simplified Chinese. */
+  function loadChineseConverter() {
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js';
+    script.onload = function () {
+      if (!window.OpenCC || !window.OpenCC.Converter) return;
+      var convert = window.OpenCC.Converter({ from: 'tw', to: 'cn' });
+
+      function convertPage() {
+        document.documentElement.lang = 'zh-CN';
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement && /^(SCRIPT|STYLE)$/i.test(node.parentElement.tagName)) continue;
+          var converted = convert(node.nodeValue);
+          if (converted !== node.nodeValue) node.nodeValue = converted;
+        }
+        Array.prototype.forEach.call(document.body.querySelectorAll('*'), function (element) {
+          ['aria-label', 'alt', 'title', 'placeholder'].forEach(function (name) {
+            var value = element.getAttribute(name);
+            if (value) element.setAttribute(name, convert(value));
+          });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('meta[content]'), function (meta) {
+          meta.setAttribute('content', convert(meta.getAttribute('content')));
+        });
+        (window.MBTI_QUESTION_BANK || []).forEach(function (question) {
+          if (question.q) question.q = convert(question.q);
+          if (question.c) question.c = convert(question.c);
+        });
+      }
+
+      convertPage();
+      new MutationObserver(convertPage).observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    };
+    script.onerror = function () {
+      if (window.console && console.error) console.error('Unable to load the Traditional-to-Simplified Chinese converter.');
+    };
+    document.head.appendChild(script);
+  }
+  loadChineseConverter();
+
   /* Add individually authored scenarios to complete the question bank when needed. */
   var bank = window.MBTI_QUESTION_BANK;
   if (bank && bank.length < 340) {

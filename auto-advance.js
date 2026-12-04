@@ -1,10 +1,10 @@
 (function () {
   'use strict';
 
-  /* Add individually authored scenarios before the user can start the quiz. */
+  /* Add individually authored scenarios to complete the question bank when needed. */
   var bank = window.MBTI_QUESTION_BANK;
-  if (bank && bank.length === 326) {
-    [
+  if (bank && bank.length < 340) {
+    var supplementalQuestions = [
       ['SN', '深夜停電後，你到樓下查看公共照明，會先記下哪些樓層仍有電、哪些燈具熄滅嗎？'],
       ['SN', '第一次參加古蹟修復導覽時，你會觀察牆面材料和修補痕跡，了解實際施工方式嗎？'],
       ['SN', '收到朋友寄來的手沖咖啡豆，你會依包裝標示記錄水溫、粉量和沖煮時間嗎？'],
@@ -19,8 +19,9 @@
       ['JP', '參加週末的海岸淨灘活動，你會前一天確認集合地點、潮汐時間和所需裝備嗎？'],
       ['JP', '準備替長途旅行中的寵物安排照護，你會提前確認寄宿日期、交接用品和緊急聯絡方式嗎？'],
       ['JP', '工作室要舉辦作品開放日，你會把清潔、標示、接待和撤場分別排入準備時程嗎？']
-    ].forEach(function (row, index) {
-      var number = String(327 + index);
+    ];
+    supplementalQuestions.slice(0, 340 - bank.length).forEach(function (row, index) {
+      var number = String(bank.length + index + 1);
       bank.push({ d: row[0], id: row[0] + '-' + number, q: row[1], c: '請依照你在這類實際情境中的自然反應作答。' });
     });
   }

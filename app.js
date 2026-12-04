@@ -22,10 +22,10 @@
   };
   var DIMENSION_KEYS = Object.keys(DIMS);
   var CHOICES = {
-    EI: [['先和身邊的人交流，在互動中理清想法。',-2],['先找一位熟悉的人交換意見。',-1],['視當時狀態，交流與安靜都可以。',0],['先獨自整理想法，再找人討論。',1],['先留一段獨處時間，想清楚後再分享。',2]],
-    SN: [['先核對眼前的事實、細節和實際限制。',-2],['找一個具體例子，按已知步驟試一試。',-1],['同時留意具體資訊和整體方向。',0],['從資訊之間的關聯推想整體意義。',1],['先探索可能性與未來可能的發展。',2]],
-    TF: [['先按一致的原則和標準分析問題。',-2],['比較證據、利弊和可能帶來的結果。',-1],['列清事實，也確認相關人的實際需要。',0],['理解每個人的感受，再尋找可行做法。',1],['優先照顧關係與每個人的具體處境。',2]],
-    JP: [['把事情拆成步驟，排好時間並逐項完成。',-2],['先排出優先次序，確認關鍵節點。',-1],['訂好基本方向，並保留一些調整空間。',0],['依進展調整做法，不急著定下所有細節。',1],['保留多種可能，等新情況出現再決定。',2]]
+    EI: [['先和身邊的人交流，在互動中理清想法。',-2],['先找一位熟悉的人交換意見。',-1],['視當時狀態，交流與安靜都可以。',0],['先獨自整理想法，再決定是否交流。',1],['先安靜思考，整理好後再分享。',2]],
+    SN: [['先核對眼前的事實、細節和實際限制。',-2],['找一個具體例子，按已知步驟試一試。',-1],['同時留意具體資訊和整體方向。',0],['從資訊之間的關聯推想其他可能。',1],['先構想全貌與未來可能，再回頭確認細節。',2]],
+    TF: [['先按一致的原則和標準分析問題。',-2],['比較證據、利弊和可能帶來的結果。',-1],['列清事實，也確認相關人的實際需要。',0],['理解每個人的感受，再尋找合宜做法。',1],['優先考慮決定對人的影響與價值。',2]],
+    JP: [['把事情拆成步驟，排好時間並逐項完成。',-2],['先排出優先次序，確認關鍵節點。',-1],['訂好基本方向，並保留一些調整空間。',0],['依進展調整做法，不急著定下所有細節。',1],['保留彈性，視情況和新機會再決定。',2]]
   };
   var $ = function (id) { return document.getElementById(id); };
   var sections = { home: $('home'), quiz: $('quiz'), result: $('result') };
@@ -41,24 +41,22 @@
 
   function buildQuestionPool() {
     if (questionPool) return questionPool;
-    if (questionBank.length !== 340) throw new Error('固定題庫必須正好包含 340 道題目，目前有 ' + questionBank.length + ' 道。');
-    var seen = Object.create(null), counts = { EI: 0, SN: 0, TF: 0, JP: 0 };
-    questionPool = questionBank.map(function (source) {
-      if (!DIMS[source.d] || !source.q || seen[normalizeQuestionText(source.q)]) throw new Error('題庫包含無效或重複題目：' + (source.q || '（空白）'));
-      seen[normalizeQuestionText(source.q)] = true;
-      counts[source.d]++;
-      return { d: source.d, id: source.id, q: source.q, c: source.c, o: CHOICES[source.d].map(function (option) { return option.slice(); }) };
-    });
-    DIMENSION_KEYS.forEach(function (key) {
-      if (counts[key] !== 85) throw new Error(DIMS[key].name + '必須正好有 85 道題目，目前有 ' + counts[key] + ' 道。');
-    });
+    var seen = Object.create(null);
+    questionPool = questionBank.reduce(function (valid, source) {
+      if (!source || !DIMS[source.d] || !source.q) return valid;
+      var normalized = normalizeQuestionText(source.q);
+      if (!normalized || seen[normalized]) return valid;
+      seen[normalized] = true;
+      valid.push({ d: source.d, id: source.id, q: source.q, c: source.c, o: CHOICES[source.d].map(function (option) { return option.slice(); }) });
+      return valid;
+    }, []);
     return questionPool;
   }
 
   function buildBank(count) {
     var bank = buildQuestionPool();
-    if (count !== bank.length) throw new Error('題庫固定為 340 道，請完整作答，不會抽題或打亂順序。');
-    return bank.slice();
+    if (!bank.length) throw new Error('目前沒有可用題目，請稍後再試。');
+    return bank.slice(0, Math.min(count, bank.length));
   }
 
   function go(view) { Object.values(sections).forEach(function (section) { section.classList.add('hidden'); }); view.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -69,7 +67,7 @@
       button.classList.toggle('is-selected', active);
       button.setAttribute('aria-checked', String(active));
     });
-    $('startBtn').innerHTML = '開始完整 340 題測驗 <span>→</span>';
+    $('startBtn').innerHTML = '開始測驗 <span>→</span>';
   }
 
   function startTest() {
@@ -121,16 +119,16 @@
   function saveHistory(type) {
     var entries = [];
     try { entries = JSON.parse(localStorage.getItem('mbti-explore-history') || '[]'); } catch (error) { entries = []; }
-    entries.unshift({ type: type, count: selectedCount, date: new Date().toLocaleDateString('zh-TW') });
+    entries.unshift({ type: type, count: questions.length, date: new Date().toLocaleDateString('zh-TW') });
     try { localStorage.setItem('mbti-explore-history', JSON.stringify(entries.slice(0, 10))); } catch (error) { console.warn('無法保存測試記錄：', error); }
     renderHistory();
   }
   function showResult() {
     var result = calculate(), totals = result.totals, answered = result.answered, type = result.type;
     $('type').textContent = type;
-    $('axes').innerHTML = DIMENSION_KEYS.map(function (key) { var dim = DIMS[key], value = percent(totals[dim.a], totals[dim.b]); return '<div class="axis-row"><div><span>' + dim.left + '</span><strong>' + value + '%</strong></div><div class="axis-track"><span style="width:' + value + '%"></span></div><div><span>' + dim.right + '</span><strong>' + (100 - value) + '%</strong></div></div>'; }).join('');
-    $('reportBadge').textContent = selectedCount + ' 道題目';
-    $('report').innerHTML = DIMENSION_KEYS.map(function (key) { var dim = DIMS[key], preferred = totals[dim.a] >= totals[dim.b] ? dim.left : dim.right; return '<section class="report-section"><h3>' + dim.name + '</h3><p>你在 ' + answered[key] + ' 道不同情境中，整體較常選擇「' + preferred + '」一側。這是本次回答呈現的偏好傾向，並不代表你在所有場合都會採取相同做法。</p></section>'; }).join('');
+    $('axes').innerHTML = DIMENSION_KEYS.map(function (key) { var dim = DIMS[key], value = percent(totals[dim.a], totals[dim.b]); return '<div class="axis-row"><div><span>' + dim.left + '</span><strong>' + value + '%</strong></div><div class="axis-track"><i style="width:' + value + '%"></i></div><div><span>' + dim.right + '</span><strong>' + (100-value) + '%</strong></div></div>'; }).join('');
+    $('reportBadge').textContent = questions.length + ' 道題目';
+    $('report').innerHTML = DIMENSION_KEYS.map(function (key) { var dim = DIMS[key], preferred = totals[dim.a] >= totals[dim.b] ? dim.left : dim.right; return '<section class="report-section"><h3>' + dim.name + '</h3><p>本次在此維度較偏向「' + preferred + '」，共回答 ' + answered[key] + ' 道題目。結果反映本次作答傾向，僅供自我探索參考。</p></section>'; }).join('');
     saveHistory(type); go(sections.result);
   }
 

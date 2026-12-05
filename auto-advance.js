@@ -3,10 +3,13 @@
 
   /* Convert the question bank and all current/future page copy to Simplified Chinese. */
   function loadChineseConverter() {
-    var script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js';
-    script.onload = function () {
-      if (!window.OpenCC || !window.OpenCC.Converter) return;
+    var sources = [
+      'https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js',
+      'https://unpkg.com/opencc-js@1.0.5/dist/umd/full.js'
+    ];
+
+    function initializeConverter() {
+      if (!window.OpenCC || !window.OpenCC.Converter) return false;
       var convert = window.OpenCC.Converter({ from: 'tw', to: 'cn' });
 
       function convertPage() {
@@ -39,11 +42,42 @@
         subtree: true,
         characterData: true
       });
-    };
-    script.onerror = function () {
-      if (window.console && console.error) console.error('Unable to load the Traditional-to-Simplified Chinese converter.');
-    };
-    document.head.appendChild(script);
+      return true;
+    }
+
+    function loadSource(index) {
+      if (initializeConverter()) return;
+      if (index >= sources.length) {
+        if (window.console && console.error) console.error('Unable to load the Traditional-to-Simplified Chinese converter from available CDNs.');
+        return;
+      }
+      var script = document.createElement('script');
+      var settled = false;
+      var timeout = window.setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        script.onerror = null;
+        script.onload = null;
+        script.parentNode && script.parentNode.removeChild(script);
+        loadSource(index + 1);
+      }, 8000);
+      script.src = sources[index];
+      script.onload = function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (!initializeConverter()) loadSource(index + 1);
+      };
+      script.onerror = function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        loadSource(index + 1);
+      };
+      document.head.appendChild(script);
+    }
+
+    loadSource(0);
   }
   loadChineseConverter();
 
